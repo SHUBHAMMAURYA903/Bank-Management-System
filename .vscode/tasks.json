@@ -1,0 +1,14 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run My Java",
+            "type": "shell",
+            "command": "javac bank/management/system/SignupOne.java && java bank.management.system.SignupOne",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

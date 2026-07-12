@@ -1,0 +1,10 @@
+{
+  "java.project.referencedLibraries": [
+    "lib\\jcalendar-1.4.jar",
+    "lib/mysql-connector-j-9.7.0.jar"
+  ],
+  "java.debug.settings.onBuildFailureProceed": true,
+  "java.project.sourcePaths": [
+    "."
+  ]
+}

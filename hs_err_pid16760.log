@@ -1,0 +1,2486 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff874e6e5c6, pid=16760, tid=25864
+#
+# JRE version: Java(TM) SE Runtime Environment (25.0.1+8) (build 25.0.1+8-LTS-27)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.0.1+8-LTS-27, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# Problematic frame:
+# C  [awt.dll+0xde5c6]
+#
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: --enable-preview -XX:+ShowCodeDetailsInExceptionMessages bank.management.system.SignupOne
+
+Host: 13th Gen Intel(R) Core(TM) i5-13450HX, 16 cores, 7G,  Windows 11 , 64 bit Build 26100 (10.0.26100.8115)
+Time: Tue Apr 14 02:00:25 2026 India Standard Time elapsed time: 6072.088339 seconds (0d 1h 41m 12s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001ab3dd2bbc0):  JavaThread "AWT-EventQueue-0"        [_thread_in_native, id=25864, stack(0x0000007796400000,0x0000007796500000) (1024K)]
+
+Stack: [0x0000007796400000,0x0000007796500000],  sp=0x00000077964fef70,  free space=1019k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [awt.dll+0xde5c6]  (no source info available)
+C  [awt.dll+0xdfeb2]  (no source info available)
+C  0x000001ab2b42d193  (no source info available)
+
+The last pc belongs to native method entry point (kind = native) (printed below).
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  sun.awt.Win32GraphicsDevice.initNativeScale(I)V+0 java.desktop@25.0.1
+j  sun.awt.Win32GraphicsDevice.initScaleFactors()V+60 java.desktop@25.0.1
+j  sun.awt.Win32GraphicsDevice.displayChanged()V+16 java.desktop@25.0.1
+j  sun.awt.Win32GraphicsEnvironment.displayChanged()V+271 java.desktop@25.0.1
+j  sun.awt.windows.WToolkit.lambda$displayChanged$0()V+15 java.desktop@25.0.1
+j  sun.awt.windows.WToolkit$$Lambda+0x000000001b114af0.run()V+0 java.desktop@25.0.1
+J 1788 c1 java.awt.event.InvocationEvent.dispatch()V java.desktop@25.0.1 (69 bytes) @ 0x000001ab2424a60c [0x000001ab2424a400+0x000000000000020c]
+J 1728 c1 java.awt.EventQueue.dispatchEventImpl(Ljava/awt/AWTEvent;Ljava/lang/Object;)V java.desktop@25.0.1 (139 bytes) @ 0x000001ab24233ee4 [0x000001ab24232680+0x0000000000001864]
+J 1727 c1 java.awt.EventQueue.dispatchEvent(Ljava/awt/AWTEvent;)V java.desktop@25.0.1 (48 bytes) @ 0x000001ab242318c4 [0x000001ab24231680+0x0000000000000244]
+J 1729 c1 java.awt.EventDispatchThread.pumpOneEventForFilters(I)V java.desktop@25.0.1 (106 bytes) @ 0x000001ab24235004 [0x000001ab24234800+0x0000000000000804]
+j  java.awt.EventDispatchThread.pumpEventsForFilter(ILjava/awt/Conditional;Ljava/awt/EventFilter;)V+35 java.desktop@25.0.1
+j  java.awt.EventDispatchThread.pumpEventsForHierarchy(ILjava/awt/Conditional;Ljava/awt/Component;)V+11 java.desktop@25.0.1
+j  java.awt.EventDispatchThread.pumpEvents(ILjava/awt/Conditional;)V+4 java.desktop@25.0.1
+j  java.awt.EventDispatchThread.pumpEvents(Ljava/awt/Conditional;)V+3 java.desktop@25.0.1
+j  java.awt.EventDispatchThread.run()V+9 java.desktop@25.0.1
+v  ~StubRoutines::call_stub 0x000001ab2b4212ed
+
+siginfo: EXCEPTION_ACCESS_VIOLATION (0xc0000005), reading address 0x00000bbb00000051
+
+
+Registers:
+RAX=0x00000bbb00000001, RBX=0x000001ab3dbdc390, RCX=0x00000bbb00000001, RDX=0x0000000000000000
+RSP=0x00000077964fef70, RBP=0x00000077964ff050, RSI=0x0000000000000000, RDI=0x0000000000000000
+R8 =0x0000000000000001, R9 =0x00000077949d6000, R10=0x000001ab2b42d233, R11=0x0000000000000100
+R12=0x0000000000000000, R13=0x000001ab3923ad20, R14=0x00000077964ff078, R15=0x000001ab3dd2bbc0
+RIP=0x00007ff874e6e5c6, EFLAGS=0x0000000000010202
+
+XMM[0]=0x0000000000000000 0x0000000000000000
+XMM[1]=0x0000000000000000 0x00000000bf800000
+XMM[2]=0x0000000000000000 0x3ff0000000000000
+XMM[3]=0x0000000000000000 0x0000000000000000
+XMM[4]=0x0000000000000000 0x0000000000000000
+XMM[5]=0x0000000000000000 0x0000000000000000
+XMM[6]=0x0000000000000000 0x8fc30fe66c9d5dfb
+XMM[7]=0x0000000000000000 0xb76c25743618890c
+XMM[8]=0x0000000000000000 0x97058b370aa274b1
+XMM[9]=0x0000000000000000 0x9e932d087ee8b7e0
+XMM[10]=0x0000000000000000 0x00000000e0558ad8
+XMM[11]=0x0000000000000000 0x69f3b40de8dc6bed
+XMM[12]=0x0000000000000000 0x000000007ee8b7e0
+XMM[13]=0x0000000000000000 0x0000000000000000
+XMM[14]=0x0000000000000000 0x0000000000000000
+XMM[15]=0x0000000000000000 0x0000000000000000
+  MXCSR=0x00001fa2
+
+
+Register to memory mapping:
+
+RAX=0x00000bbb00000001 is an unknown value
+RBX=0x000001ab3dbdc390 points into unknown readable memory: 0x000001ab383b3ad0 | d0 3a 3b 38 ab 01 00 00
+RCX=0x00000bbb00000001 is an unknown value
+RDX=0x0 is null
+RSP=0x00000077964fef70 is pointing into the stack for thread: 0x000001ab3dd2bbc0
+RBP=0x00000077964ff050 is pointing into the stack for thread: 0x000001ab3dd2bbc0
+RSI=0x0 is null
+RDI=0x0 is null
+R8 =0x0000000000000001 is an unknown value
+R9 =0x00000077949d6000 points into unknown readable memory: 0x0000000000000000 | 00 00 00 00 00 00 00 00
+R10=0x000001ab2b42d233 is at code_begin+1139 in an Interpreter codelet
+native method entry point (kind = native)  [0x000001ab2b42cdc0, 0x000001ab2b42d8b8]  2808 bytes
+R11=0x0000000000000100 is an unknown value
+R12=0x0 is null
+R13={method} {0x000001ab3923ad28} 'initNativeScale' '(I)V' in 'sun/awt/Win32GraphicsDevice'
+R14=0x00000077964ff078 is pointing into the stack for thread: 0x000001ab3dd2bbc0
+R15=0x000001ab3dd2bbc0 is a thread
+
+Top of Stack: (sp=0x00000077964fef70)
+0x00000077964fef70:   000001ab3dbdc390 000000000000000a   ...=............
+0x00000077964fef80:   00000077964fefa0 000001ab3dbdc390   ..O.w......=....
+0x00000077964fef90:   000001ab3dbdc390 00007ff874e6feb2   ...=.......t....
+0x00000077964fefa0:   00007ff874ecc838 000001ab3923ad20   8..t.... .#9....
+0x00000077964fefb0:   00000077964ff0d0 000001ab2b4383d9   ..O.w.....C+....
+0x00000077964fefc0:   000001ab2b428cb2 000001ab2b42d193   ..B+......B+....
+0x00000077964fefd0:   000001ab3923ad20 00000077964ff128    .#9....(.O.w...
+0x00000077964fefe0:   00000077964ff0d0 00000077964ff140   ..O.w...@.O.w...
+0x00000077964feff0:   000001ab2b428cb2 00007ff83524194d   ..B+....M.$5....
+0x00000077964ff000:   00000077964ff140 fffffffffffffff7   @.O.w...........
+0x00000077964ff010:   0000000000000000 0000000000000005   ................
+0x00000077964ff020:   000001ab3923e2c8 0000000000000000   ..#9............
+0x00000077964ff030:   000000008c783b10 000001ab3923ad20   .;x..... .#9....
+0x00000077964ff040:   0000000000000000 00000077964ff070   ........p.O.w...
+0x00000077964ff050:   00000077964ff0c8 000001ab2b428b18   ..O.w.....B+....
+0x00000077964ff060:   0000000000000000 000001ab2b42a757   ........W.B+....
+0x00000077964ff070:   0000000000000000 000000008c7c0a10   ..........|.....
+0x00000077964ff080:   fffffffffffffff7 000001ab3923b384   ..........#9....
+0x00000077964ff090:   0000000000000002 000001ab3923e2c8   ..........#9....
+0x00000077964ff0a0:   0000000000000000 000000008c783b10   .........;x.....
+0x00000077964ff0b0:   000001ab3923b3d0 fffffffffffffff5   ..#9............
+0x00000077964ff0c0:   00000077964ff0d8 00000077964ff128   ..O.w...(.O.w...
+0x00000077964ff0d0:   000001ab2b428b18 000000008c7c0a10   ..B+......|.....
+0x00000077964ff0e0:   fffffffffffffff7 000001ab3923cb40   ........@.#9....
+0x00000077964ff0f0:   0000000000000003 000001ab3923e2c8   ..........#9....
+0x00000077964ff100:   0000000000000000 000000008c783b10   .........;x.....
+0x00000077964ff110:   000001ab3923cb88 fffffffffffffff6   ..#9............
+0x00000077964ff120:   00000077964ff140 00000077964ff190   @.O.w.....O.w...
+0x00000077964ff130:   000001ab2b428b18 0000000000000000   ..B+............
+0x00000077964ff140:   000000008c7c0a10 fffffffffffffff7   ..|.............
+0x00000077964ff150:   000001ab3918c1a7 0000000000000008   ...9............
+0x00000077964ff160:   000001ab39191538 0000000000000000   8..9............
+
+Instructions: (pc=0x00007ff874e6e5c6)
+  0x00007ff874e6e4c6:   11 45 d4 0f 11 45 e4 0f 11 45 f4 89 45 04 c7 45
+  0x00007ff874e6e4d6:   a0 68 00 00 00 0f 11 44 24 34 0f 11 44 24 44 0f
+  0x00007ff874e6e4e6:   11 44 24 54 0f 11 44 24 64 0f 11 44 24 74 0f 11
+  0x00007ff874e6e4f6:   45 84 89 45 94 c7 44 24 30 68 00 00 00 48 8d 55
+  0x00007ff874e6e506:   a0 49 8b ce ff 15 78 74 06 00 85 c0 74 41 48 8d
+  0x00007ff874e6e516:   54 24 30 48 8b ce ff 15 66 74 06 00 85 c0 74 2f
+  0x00007ff874e6e526:   48 8d 54 24 34 48 8d 4d a4 ff 15 9b 73 06 00 85
+  0x00007ff874e6e536:   c0 74 1c 48 8d 54 24 44 48 8d 4d b4 ff 15 88 73
+  0x00007ff874e6e546:   06 00 85 c0 74 09 8b 44 24 54 39 45 c4 74 11 ff
+  0x00007ff874e6e556:   c7 3b 7b 0c 0f 8c 40 ff ff ff 8b 3d ca ae 06 00
+  0x00007ff874e6e566:   48 8b cb e8 02 a0 f4 ff 90 8b c7 48 8b 4d 10 48
+  0x00007ff874e6e576:   33 cc e8 c3 f9 00 00 4c 8d 9c 24 20 01 00 00 49
+  0x00007ff874e6e586:   8b 5b 28 49 8b 73 30 49 8b e3 41 5e 5f 5d c3 cc
+  0x00007ff874e6e596:   cc cc cc cc cc cc cc cc cc cc 48 8b 41 08 48 8b
+  0x00007ff874e6e5a6:   80 18 0c 00 00 c3 cc cc cc cc 48 8b 41 08 48 05
+  0x00007ff874e6e5b6:   00 04 00 00 c3 cc cc cc cc cc 40 53 48 83 ec 20
+=>0x00007ff874e6e5c6:   83 79 50 00 48 8b d9 75 56 48 8b 49 28 4c 8d 44
+  0x00007ff874e6e5d6:   24 38 48 8d 54 24 30 c7 44 24 30 00 00 80 bf c7
+  0x00007ff874e6e5e6:   44 24 38 00 00 80 bf e8 be d7 00 00 f3 0f 10 54
+  0x00007ff874e6e5f6:   24 30 0f 57 c0 0f 2f d0 76 25 f3 0f 10 4c 24 38
+  0x00007ff874e6e606:   0f 2f c8 76 1a f3 0f 5e 15 19 97 02 00 f3 0f 5e
+  0x00007ff874e6e616:   0d 11 97 02 00 f3 0f 11 53 48 f3 0f 11 4b 4c 48
+  0x00007ff874e6e626:   83 c4 20 5b c3 cc cc cc cc cc 48 89 5c 24 10 48
+  0x00007ff874e6e636:   89 74 24 18 48 89 7c 24 20 41 56 48 83 ec 40 48
+  0x00007ff874e6e646:   8b d9 48 83 79 18 00 75 14 b9 28 04 00 00 e8 87
+  0x00007ff874e6e656:   8d 00 00 48 89 43 18 c7 00 28 00 00 00 48 8b 43
+  0x00007ff874e6e666:   18 45 33 f6 66 44 89 70 0e 48 8b 4b 28 e8 68 03
+  0x00007ff874e6e676:   00 00 48 8b f8 ba 01 00 00 00 44 8b c2 48 8b c8
+  0x00007ff874e6e686:   ff 15 a4 6f 06 00 48 8b f0 44 89 74 24 30 48 8b
+  0x00007ff874e6e696:   4b 18 48 89 4c 24 28 4c 89 74 24 20 41 b9 01 00
+  0x00007ff874e6e6a6:   00 00 45 33 c0 48 8b d0 48 8b cf ff 15 99 6e 06
+  0x00007ff874e6e6b6:   00 48 8b 53 30 48 8b 0b 83 79 04 08 0f 8e 0f 02
+
+
+Stack slot to memory mapping:
+
+stack at sp + 0 slots: 0x000001ab3dbdc390 points into unknown readable memory: 0x000001ab383b3ad0 | d0 3a 3b 38 ab 01 00 00
+stack at sp + 1 slots: 0x000000000000000a is an unknown value
+stack at sp + 2 slots: 0x00000077964fefa0 is pointing into the stack for thread: 0x000001ab3dd2bbc0
+stack at sp + 3 slots: 0x000001ab3dbdc390 points into unknown readable memory: 0x000001ab383b3ad0 | d0 3a 3b 38 ab 01 00 00
+stack at sp + 4 slots: 0x000001ab3dbdc390 points into unknown readable memory: 0x000001ab383b3ad0 | d0 3a 3b 38 ab 01 00 00
+stack at sp + 5 slots: 0x00007ff874e6feb2 awt.dll
+stack at sp + 6 slots: 0x00007ff874ecc838 awt.dll
+stack at sp + 7 slots: {method} {0x000001ab3923ad28} 'initNativeScale' '(I)V' in 'sun/awt/Win32GraphicsDevice'
+
+Lock stack of current Java thread (top to bottom):
+
+native method entry point (kind = native)  [0x000001ab2b42cdc0, 0x000001ab2b42d8b8]  2808 bytes
+[MachCode]
+  0x000001ab2b42cdc0: 488b 4b08 | 0fb7 492e | 584c 8d74 | ccf8 6800 | 0000 0068 | 0000 0000 | 5055 488b | ec41 5548 
+  0x000001ab2b42cde0: 8b43 084c | 8d68 3848 | 8b40 0868 | 0000 0000 | 5348 8b50 | 1848 8b52 | 7048 8b12 | 5248 8b53 
+  0x000001ab2b42ce00: 1048 85d2 | 7407 4881 | c2d0 0000 | 0052 488b | 5010 5249 | 8bc6 482b | c548 c1e8 | 0350 6800 
+  0x000001ab2b42ce20: 0000 0068 | f7ff ffff | 41c6 87f1 | 0400 0001 | 488b 4310 | 4885 c074 | 208b 8890 | 0000 0083 
+  0x000001ab2b42ce40: c102 8988 | 9000 0000 | 2388 a400 | 0000 0f84 | b209 0000 | e9cf 0000 | 0048 8b43 | 1848 85c0 
+  0x000001ab2b42ce60: 0f85 b000 | 0000 e805 | 0000 00e9 | 9900 0000 | 488b d348 | 8d44 2408 | 4c89 6dc0 | 498b cfc5 
+  0x000001ab2b42ce80: f877 4989 | af38 0400 | 0049 8987 | 2804 0000 | 4883 ec20 | 40f6 c40f | 0f84 1900 | 0000 4883 
+  0x000001ab2b42cea0: ec08 48b8 | 401f f634 | f87f 0000 | ffd0 4883 | c408 e90c | 0000 0048 | b840 1ff6 | 34f8 7f00 
+  0x000001ab2b42cec0: 00ff d048 | 83c4 2049 | c787 2804 | 0000 0000 | 0000 49c7 | 8738 0400 | 0000 0000 | 0049 c787 
+  0x000001ab2b42cee0: 3004 0000 | 0000 0000 | c5f8 7749 | 837f 0800 | 0f84 0500 | 0000 e9e5 | 42ff ff4c | 8b6d c04c 
+  0x000001ab2b42cf00: 8b75 c84e | 8d74 f500 | c348 8b43 | 1848 85c0 | 0f84 1200 | 0000 8b48 | 0883 c102 | 8948 0823 
+  0x000001ab2b42cf20: 482c 0f84 | de08 0000 | 493b a770 | 0500 000f | 8748 0000 | 0089 8424 | 00f0 ffff | 8984 2400 
+  0x000001ab2b42cf40: e0ff ff89 | 8424 00d0 | ffff 8984 | 2400 c0ff | ff89 8424 | 00b0 ffff | 8984 2400 | a0ff ff89 
+  0x000001ab2b42cf60: 8424 0090 | ffff 8984 | 2400 80ff | ff49 3ba7 | 6805 0000 | 7607 4989 | a770 0500 | 0041 c687 
+  0x000001ab2b42cf80: f104 0000 | 0048 8b5d | e84c 8b5b | 0845 0fb7 | 5b2e 41c1 | e303 492b | e348 83ec | 2048 83e4 
+  0x000001ab2b42cfa0: f04c 8b5b | 604d 85db | 0f85 ab00 | 0000 e805 | 0000 00e9 | 9900 0000 | 488b d348 | 8d44 2408 
+  0x000001ab2b42cfc0: 4c89 6dc0 | 498b cfc5 | f877 4989 | af38 0400 | 0049 8987 | 2804 0000 | 4883 ec20 | 40f6 c40f 
+  0x000001ab2b42cfe0: 0f84 1900 | 0000 4883 | ec08 48b8 | 7048 f634 | f87f 0000 | ffd0 4883 | c408 e90c | 0000 0048 
+  0x000001ab2b42d000: b870 48f6 | 34f8 7f00 | 00ff d048 | 83c4 2049 | c787 2804 | 0000 0000 | 0000 49c7 | 8738 0400 
+  0x000001ab2b42d020: 0000 0000 | 0049 c787 | 3004 0000 | 0000 0000 | c5f8 7749 | 837f 0800 | 0f84 0500 | 0000 e99d 
+  0x000001ab2b42d040: 41ff ff4c | 8b6d c04c | 8b75 c84e | 8d74 f500 | c348 8b5d | e84c 8b5b | 6041 ffd3 | 488b 5de8 
+  0x000001ab2b42d060: 4889 4518 | 440f b75b | 2c41 f6c3 | 080f 841b | 0000 004c | 8b5b 084d | 8b5b 084d | 8b5b 184d 
+  0x000001ab2b42d080: 8b5b 704d | 8b1b 4c89 | 5d10 488d | 5510 488b | 4358 49ba | a00f 3135 | f87f 0000 | 493b c20f 
+  0x000001ab2b42d0a0: 85ab 0000 | 00e8 0500 | 0000 e999 | 0000 0048 | 8bd3 488d | 4424 084c | 896d c049 | 8bcf c5f8 
+  0x000001ab2b42d0c0: 7749 89af | 3804 0000 | 4989 8728 | 0400 0048 | 83ec 2040 | f6c4 0f0f | 8419 0000 | 0048 83ec 
+  0x000001ab2b42d0e0: 0848 b870 | 48f6 34f8 | 7f00 00ff | d048 83c4 | 08e9 0c00 | 0000 48b8 | 7048 f634 | f87f 0000 
+  0x000001ab2b42d100: ffd0 4883 | c420 49c7 | 8728 0400 | 0000 0000 | 0049 c787 | 3804 0000 | 0000 0000 | 49c7 8730 
+  0x000001ab2b42d120: 0400 0000 | 0000 00c5 | f877 4983 | 7f08 000f | 8405 0000 | 00e9 a640 | ffff 4c8b | 6dc0 4c8b 
+  0x000001ab2b42d140: 75c8 4e8d | 74f5 00c3 | 488b 5de8 | 488b 4358 | 498d 8f48 | 0400 004c | 8d15 d500 | 0000 4d89 
+  0x000001ab2b42d160: 9730 0400 | 00c5 f877 | 4989 af38 | 0400 0049 | 89a7 2804 | 0000 41c7 | 87d4 0400 | 0004 0000 
+  0x000001ab2b42d180: 0049 3ba7 | c805 0000 | 7607 4989 | a7c8 0500 | 00ff d049 | 3ba7 c805 | 0000 720b | 49c7 87c8 
+  0x000001ab2b42d1a0: 0500 0000 | 0000 00c5 | f877 4883 | ec10 c5fb | 1104 2448 | 83ec 1048 | 8904 2448 | c744 2408 
+  0x000001ab2b42d1c0: 0000 0000 | 41c7 87d4 | 0400 0005 | 0000 00f0 | 8344 24c0 | 0049 3b6f | 280f 870e | 0000 0041 
+  0x000001ab2b42d1e0: 83bf d004 | 0000 000f | 8420 0000 | 0049 8bcf | 4c8b e448 | 83ec 2048 | 83e4 f048 | b8a0 acf7 
+  0x000001ab2b42d200: 34f8 7f00 | 00ff d049 | 8be4 4d33 | e441 c787 | d404 0000 | 0800 0000 | 4d8b 97f0 | 0500 0049 
+  0x000001ab2b42d220: 83fa 0074 | 3549 c787 | f005 0000 | 0000 0000 | 41ff e249 | ba60 be42 | 2bab 0100 | 0041 ffd2 
+  0x000001ab2b42d240: 4883 ec10 | c5fb 1104 | 2448 83ec | 1048 8904 | 2448 c744 | 2408 0000 | 0000 49c7 | 8728 0400 
+  0x000001ab2b42d260: 0000 0000 | 0049 c787 | 3804 0000 | 0000 0000 | 49c7 8730 | 0400 0000 | 0000 00c5 | f877 4d8b 
+  0x000001ab2b42d280: 9fb8 0400 | 0041 c783 | 0001 0000 | 0000 0000 | 49bb 5aa7 | 422b ab01 | 0000 4c3b | 5d18 0f85 
+  0x000001ab2b42d2a0: 5501 0000 | 488b 0424 | 4883 c410 | 4885 c00f | 842f 0100 | 00a8 030f | 8508 0000 | 0048 8b00 
+  0x000001ab2b42d2c0: e91f 0100 | 00a8 010f | 8509 0000 | 0048 8b40 | fee9 0e01 | 0000 488b | 40ff 4180 | 7f48 000f 
+  0x000001ab2b42d2e0: 84ff 0000 | 0048 83f8 | 000f 84f5 | 0000 004d | 8b5f 384d | 85db 0f84 | 1400 0000 | 4983 eb08 
+  0x000001ab2b42d300: 4d89 5f38 | 4d03 5f40 | 4989 03e9 | d400 0000 | 4883 ec70 | 4889 0424 | 4889 4c24 | 0848 8954 
+  0x000001ab2b42d320: 2410 4c89 | 4424 184c | 894c 2420 | 4c89 5424 | 284c 895c | 2430 c5fb | 1144 2440 | c5fb 114c 
+  0x000001ab2b42d340: 2448 c5fb | 1154 2450 | c5fb 115c | 2458 c5fb | 1164 2460 | c5fb 116c | 2468 498b | d748 8bc8 
+  0x000001ab2b42d360: 4883 ec20 | 40f6 c40f | 0f84 1900 | 0000 4883 | ec08 48b8 | 2076 ea34 | f87f 0000 | ffd0 4883 
+  0x000001ab2b42d380: c408 e90c | 0000 0048 | b820 76ea | 34f8 7f00 | 00ff d048 | 83c4 20c5 | fb10 6c24 | 68c5 fb10 
+  0x000001ab2b42d3a0: 6424 60c5 | fb10 5c24 | 58c5 fb10 | 5424 50c5 | fb10 4c24 | 48c5 fb10 | 4424 404c | 8b5c 2430 
+  0x000001ab2b42d3c0: 4c8b 5424 | 284c 8b4c | 2420 4c8b | 4424 1848 | 8b54 2410 | 488b 4c24 | 0848 8b04 | 2448 83c4 
+  0x000001ab2b42d3e0: 70c5 f877 | 4889 4510 | 4883 ec10 | 4889 0424 | 48c7 4424 | 0800 0000 | 0041 83bf | 5005 0000 
+  0x000001ab2b42d400: 020f 85bf | 0000 0048 | 81ec 8000 | 0000 4889 | 4424 7848 | 894c 2470 | 4889 5424 | 6848 895c 
+  0x000001ab2b42d420: 2460 4889 | 6c24 5048 | 8974 2448 | 4889 7c24 | 404c 8944 | 2438 4c89 | 4c24 304c | 8954 2428 
+  0x000001ab2b42d440: 4c89 5c24 | 204c 8964 | 2418 4c89 | 6c24 104c | 8974 2408 | 4c89 3c24 | 4c8b e448 | 83ec 2048 
+  0x000001ab2b42d460: 83e4 f048 | b810 f730 | 35f8 7f00 | 00ff d049 | 8be4 4c8b | 3c24 4c8b | 7424 084c | 8b6c 2410 
+  0x000001ab2b42d480: 4c8b 6424 | 184c 8b5c | 2420 4c8b | 5424 284c | 8b4c 2430 | 4c8b 4424 | 3848 8b7c | 2440 488b 
+  0x000001ab2b42d4a0: 7424 4848 | 8b6c 2450 | 488b 5c24 | 6048 8b54 | 2468 488b | 4c24 7048 | 8b44 2478 | 4881 c480 
+  0x000001ab2b42d4c0: 0000 004d | 33e4 488b | 5de8 4c8b | 6b08 4d8d | 6d38 4983 | 7f08 000f | 84bb 0000 | 00e8 0500 
+  0x000001ab2b42d4e0: 0000 e996 | 0000 0048 | 8d44 2408 | 4c89 6dc0 | 498b cfc5 | f877 4989 | af38 0400 | 0049 8987 
+  0x000001ab2b42d500: 2804 0000 | 4883 ec20 | 40f6 c40f | 0f84 1900 | 0000 4883 | ec08 48b8 | b066 f634 | f87f 0000 
+  0x000001ab2b42d520: ffd0 4883 | c408 e90c | 0000 0048 | b8b0 66f6 | 34f8 7f00 | 00ff d048 | 83c4 2049 | c787 2804 
+  0x000001ab2b42d540: 0000 0000 | 0000 49c7 | 8738 0400 | 0000 0000 | 0049 c787 | 3004 0000 | 0000 0000 | c5f8 7749 
+  0x000001ab2b42d560: 837f 0800 | 0f84 0500 | 0000 e971 | 3cff ff4c | 8b6d c04c | 8b75 c84e | 8d74 f500 | c348 b948 
+  0x000001ab2b42d580: 085a 35f8 | 7f00 0048 | 83e4 f048 | b800 8d1d | 35f8 7f00 | 00ff d0f4 | 440f b75b | 2c41 f6c3 
+  0x000001ab2b42d5a0: 200f 8472 | 0100 0048 | 8d55 a84c | 8b5a 084d | 85db 0f85 | bb00 0000 | e805 0000 | 00e9 9600 
+  0x000001ab2b42d5c0: 0000 488d | 4424 084c | 896d c049 | 8bcf c5f8 | 7749 89af | 3804 0000 | 4989 8728 | 0400 0048 
+  0x000001ab2b42d5e0: 83ec 2040 | f6c4 0f0f | 8419 0000 | 0048 83ec | 0848 b8e0 | 65f6 34f8 | 7f00 00ff | d048 83c4 
+  0x000001ab2b42d600: 08e9 0c00 | 0000 48b8 | e065 f634 | f87f 0000 | ffd0 4883 | c420 49c7 | 8728 0400 | 0000 0000 
+  0x000001ab2b42d620: 0049 c787 | 3804 0000 | 0000 0000 | 49c7 8730 | 0400 0000 | 0000 00c5 | f877 4983 | 7f08 000f 
+  0x000001ab2b42d640: 8405 0000 | 00e9 963b | ffff 4c8b | 6dc0 4c8b | 75c8 4e8d | 74f5 00c3 | 48b9 4808 | 5a35 f87f 
+  0x000001ab2b42d660: 0000 4883 | e4f0 48b8 | 008d 1d35 | f87f 0000 | ffd0 f44c | 896d c04c | 8b4a 0848 | c742 0800 
+  0x000001ab2b42d680: 0000 0045 | 8b87 d806 | 0000 4f3b | 4c07 f80f | 8542 0000 | 0041 83af | d806 0000 | 084f 3b4c 
+  0x000001ab2b42d6a0: 07f0 0f84 | 2a00 0000 | 498b 01a8 | 020f 8512 | 0000 004c | 8bc0 4983 | c801 f04d | 0fb1 010f 
+  0x000001ab2b42d6c0: 840d 0000 | 0041 8387 | d806 0000 | 08e9 0500 | 0000 e93e | 0000 004c | 894a 0848 | 8bca 4883 
+  0x000001ab2b42d6e0: ec20 40f6 | c40f 0f84 | 1900 0000 | 4883 ec08 | 48b8 3038 | f634 f87f | 0000 ffd0 | 4883 c408 
+  0x000001ab2b42d700: e90c 0000 | 0048 b830 | 38f6 34f8 | 7f00 00ff | d048 83c4 | 204c 8b6d | c041 c687 | 9603 0000 
+  0x000001ab2b42d720: 0149 3b6f | 280f 8705 | 0000 00e9 | ab00 0000 | 4883 ec10 | c5fb 1104 | 2448 83ec | 1048 8904 
+  0x000001ab2b42d740: 2448 c744 | 2408 0000 | 0000 c5f8 | 7749 89af | 3804 0000 | 49ba 4ad7 | 422b ab01 | 0000 4d89 
+  0x000001ab2b42d760: 9730 0400 | 0049 89a7 | 2804 0000 | 498b cf48 | 83ec 2040 | f6c4 0f0f | 8419 0000 | 0048 83ec 
+  0x000001ab2b42d780: 0848 b8d0 | 1ef6 34f8 | 7f00 00ff | d048 83c4 | 08e9 0c00 | 0000 48b8 | d01e f634 | f87f 0000 
+  0x000001ab2b42d7a0: ffd0 4883 | c420 49c7 | 8728 0400 | 0000 0000 | 0049 c787 | 3804 0000 | 0000 0000 | 49c7 8730 
+  0x000001ab2b42d7c0: 0400 0000 | 0000 00c5 | f877 488b | 0424 4883 | c410 c5fb | 1004 2448 | 83c4 1048 | 8b04 2448 
+  0x000001ab2b42d7e0: 83c4 10c5 | fb10 0424 | 4883 c410 | 4c8b 5d18 | 41ff d34c | 8b5d f8c9 | 41c6 8796 | 0300 0000 
+  0x000001ab2b42d800: 5f49 8be3 | ffe7 ba00 | 0000 00e8 | 0500 0000 | e996 0000 | 0048 8d44 | 2408 4c89 | 6dc0 498b 
+  0x000001ab2b42d820: cfc5 f877 | 4989 af38 | 0400 0049 | 8987 2804 | 0000 4883 | ec20 40f6 | c40f 0f84 | 1900 0000 
+  0x000001ab2b42d840: 4883 ec08 | 48b8 202e | f634 f87f | 0000 ffd0 | 4883 c408 | e90c 0000 | 0048 b820 | 2ef6 34f8 
+  0x000001ab2b42d860: 7f00 00ff | d048 83c4 | 2049 c787 | 2804 0000 | 0000 0000 | 49c7 8738 | 0400 0000 | 0000 0049 
+  0x000001ab2b42d880: c787 3004 | 0000 0000 | 0000 c5f8 | 7749 837f | 0800 0f84 | 0500 0000 | e943 39ff | ff4c 8b6d 
+  0x000001ab2b42d8a0: c04c 8b75 | c84e 8d74 | f500 c348 | 8b5d e8e9 | 74f6 ffff | 0f1f 4000 
+[/MachCode]
+
+Compiled method (c1) 6078291 1788   !   3       java.awt.event.InvocationEvent::dispatch (69 bytes)
+ total in heap  [0x000001ab2424a308,0x000001ab2424aa48] = 1856
+ main code      [0x000001ab2424a400,0x000001ab2424a9e0] = 1504
+ stub code      [0x000001ab2424a9e0,0x000001ab2424aa48] = 104
+ mutable data [0x000001ab3dc64280,0x000001ab3dc64318] = 152
+ relocation     [0x000001ab3dc64280,0x000001ab3dc64310] = 144
+ metadata       [0x000001ab3dc64310,0x000001ab3dc64318] = 8
+ immutable data [0x000001ab3dacb520,0x000001ab3dacb6c8] = 424
+ dependencies   [0x000001ab3dacb520,0x000001ab3dacb528] = 8
+ nul chk table  [0x000001ab3dacb528,0x000001ab3dacb540] = 24
+ handler table  [0x000001ab3dacb540,0x000001ab3dacb5d0] = 144
+ scopes pcs     [0x000001ab3dacb5d0,0x000001ab3dacb670] = 160
+ scopes data    [0x000001ab3dacb670,0x000001ab3dacb6c8] = 88
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Instructions begin]
+  0x000001ab2424a400: 6666 660f | 1f84 0000 | 0000 0066 | 6666 9066 | 6690 448b | 5208 443b 
+
+  0x000001ab2424a418: ;   {runtime_call Shared Runtime ic_miss_blob}
+  0x000001ab2424a418: 5008 0f85 | c046 2207 
+[Verified Entry Point]
+  0x000001ab2424a420: 8984 2400 | 80ff ff55 | 4883 ec30 | 4181 7f20 | 0100 0000 
+
+  0x000001ab2424a434: ;   {runtime_call Stub::method_entry_barrier}
+  0x000001ab2424a434: 7405 e8c5 | 9d20 0748 | 8954 2418 
+
+  0x000001ab2424a440: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a440: 48be 001f | 9139 ab01 | 0000 8bbe | 9000 0000 | 83c7 0289 | be90 0000 | 0081 e7fe | 0700 0085 
+  0x000001ab2424a460: ff0f 849f | 0400 000f | be72 1d85 
+
+  0x000001ab2424a46c: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a46c: f648 be00 | 1f91 39ab | 0100 00bf | d800 0000 | 7405 bfe8 | 0000 0048 | 8b1c 3e48 | 8d5b 0148 
+  0x000001ab2424a48c: 891c 3e0f | 84c9 0000 | 008b 7228 
+
+  0x000001ab2424a498: ; implicit exception: dispatches to 0x000001ab2424a927
+  0x000001ab2424a498: 483b 0648 
+
+  0x000001ab2424a49c: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a49c: 8bfe 48bb | 001f 9139 | ab01 0000 | 8b7f 0841 | ba00 0000 | 1a49 03fa | 483b bb00 | 0100 0075 
+  0x000001ab2424a4bc: 0d48 8383 | 0801 0000 | 01e9 6000 | 0000 483b | bb10 0100 | 0075 0d48 | 8383 1801 | 0000 01e9 
+  0x000001ab2424a4dc: 4a00 0000 | 4883 bb00 | 0100 0000 | 7517 4889 | bb00 0100 | 0048 c783 | 0801 0000 | 0100 0000 
+  0x000001ab2424a4fc: e929 0000 | 0048 83bb | 1001 0000 | 0075 1748 | 89bb 1001 | 0000 48c7 | 8318 0100 | 0001 0000 
+  0x000001ab2424a51c: 00e9 0800 | 0000 4883 | 83f8 0000 | 0001 488b | d648 b8c0 | 3d6a 3eab 
+
+  0x000001ab2424a534: ;   {virtual_call}
+  0x000001ab2424a534: 0100 00e8 
+
+  0x000001ab2424a538: ; ImmutableOopMap {[24]=Oop }
+                      ;*invokeinterface run {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.event.InvocationEvent::dispatch@11 (line 313)
+  0x000001ab2424a538: a44b 2207 
+
+  0x000001ab2424a53c: ;   {post_call_nop}
+  0x000001ab2424a53c: 0f1f 8400 | 3402 0000 
+
+  0x000001ab2424a544: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a544: 48ba 001f | 9139 ab01 | 0000 ff82 | 2801 0000 | 488b 5424 | 18e9 ff02 | 0000 8b72 | 2848 3b06 
+  0x000001ab2424a564: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a564: 488b fe48 | bb00 1f91 | 39ab 0100 | 008b 7f08 | 41ba 0000 | 001a 4903 | fa48 3bbb | e001 0000 
+  0x000001ab2424a584: 750d 4883 | 83e8 0100 | 0001 e960 | 0000 0048 | 3bbb f001 | 0000 750d | 4883 83f8 | 0100 0001 
+  0x000001ab2424a5a4: e94a 0000 | 0048 83bb | e001 0000 | 0075 1748 | 89bb e001 | 0000 48c7 | 83e8 0100 | 0001 0000 
+  0x000001ab2424a5c4: 00e9 2900 | 0000 4883 | bbf0 0100 | 0000 7517 | 4889 bbf0 | 0100 0048 | c783 f801 | 0000 0100 
+  0x000001ab2424a5e4: 0000 e908 | 0000 0048 | 8383 d801 | 0000 0148 | 8bd6 0f1f | 8000 0000 | 0048 b8e8 | 3d6a 3eab 
+  0x000001ab2424a604: ;   {virtual_call}
+  0x000001ab2424a604: 0100 00e8 
+
+  0x000001ab2424a608: ; ImmutableOopMap {[24]=Oop }
+                      ;*invokeinterface run {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.event.InvocationEvent::dispatch@47 (line 323)
+  0x000001ab2424a608: 24d4 3907 
+
+  0x000001ab2424a60c: ;   {post_call_nop}
+  0x000001ab2424a60c: 0f1f 8400 | 0403 0001 | 488b 5424 | 18e9 3f02 | 0000 498b | 8788 0500 | 004d 33d2 | 4d89 9788 
+  0x000001ab2424a62c: 0500 004d | 33d2 4d89 | 9790 0500 | 0048 85c0 
+
+  0x000001ab2424a63c: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a63c: 48be 001f | 9139 ab01 | 0000 750c | 808e 3901 | 0000 01e9 | a700 0000 | 8b78 0841 | ba00 0000 
+  0x000001ab2424a65c: 1a49 03fa | 483b be48 | 0100 0075 | 0d48 8386 | 5001 0000 | 01e9 6000 | 0000 483b | be58 0100 
+  0x000001ab2424a67c: 0075 0d48 | 8386 6001 | 0000 01e9 | 4a00 0000 | 4883 be48 | 0100 0000 | 7517 4889 | be48 0100 
+  0x000001ab2424a69c: 0048 c786 | 5001 0000 | 0100 0000 | e929 0000 | 0048 83be | 5801 0000 | 0075 1748 | 89be 5801 
+  0x000001ab2424a6bc: 0000 48c7 | 8660 0100 | 0001 0000 | 00e9 0800 | 0000 4883 | 8640 0100 
+
+  0x000001ab2424a6d4: ;   {metadata('java/lang/Exception')}
+  0x000001ab2424a6d4: 0001 48bf | d8c3 1d1a | 0000 0000 | 8b70 0841 | ba00 0000 | 1a49 03f2 | 483b 7e40 | 0f85 0500 
+  0x000001ab2424a6f4: 0000 e905 | 0000 004d | 33c0 eb06 | 41b8 0100 | 0000 4585 
+
+  0x000001ab2424a708: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a708: c049 b800 | 1f91 39ab | 0100 00ba | 7001 0000 | 7405 ba80 | 0100 0049 | 8b34 1048 | 8d76 0149 
+  0x000001ab2424a728: 8934 1048 | 8b54 2418 | 0f84 ed00 | 0000 4885 
+
+  0x000001ab2424a738: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a738: c048 bf00 | 1f91 39ab | 0100 0075 | 0c80 8f89 | 0100 0001 | e9a7 0000 | 008b 5808 | 41ba 0000 
+  0x000001ab2424a758: 001a 4903 | da48 3b9f | 9801 0000 | 750d 4883 | 87a0 0100 | 0001 e960 | 0000 0048 | 3b9f a801 
+  0x000001ab2424a778: 0000 750d | 4883 87b0 | 0100 0001 | e94a 0000 | 0048 83bf | 9801 0000 | 0075 1748 | 899f 9801 
+  0x000001ab2424a798: 0000 48c7 | 87a0 0100 | 0001 0000 | 00e9 2900 | 0000 4883 | bfa8 0100 | 0000 7517 | 4889 9fa8 
+  0x000001ab2424a7b8: 0100 0048 | c787 b001 | 0000 0100 | 0000 e908 | 0000 0048 | 8387 9001 
+
+  0x000001ab2424a7d0: ;   {metadata('java/lang/Exception')}
+  0x000001ab2424a7d0: 0000 0148 | bbd8 c31d | 1a00 0000 | 008b 7808 | 41ba 0000 | 001a 4903 | fa48 3b5f | 400f 853e 
+  0x000001ab2424a7f0: 0100 00e9 | 0000 0000 | 4c8b c041 | 0fbe 7748 | 85f6 0f85 | 3201 0000 | 4d8b d044 | 8952 3448 
+  0x000001ab2424a810: 8bf2 4933 | f048 c1ee | 1448 83fe | 000f 8532 | 0100 0045 | 0fbe 4748 | 4585 c00f | 853c 0100 
+  0x000001ab2424a830: 004c 8bd0 | 4489 5238 | 4c8b c24c | 33c0 49c1 | e814 4983 | f800 0f85 | 3d01 0000 
+
+  0x000001ab2424a84c: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a84c: 49b8 001f | 9139 ab01 | 0000 41ff | 80c0 0100 | 004c 8bc2 
+
+  0x000001ab2424a860: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a860: 48be 001f | 9139 ab01 | 0000 4883 | 8608 0200 | 0001 41b8 | 0100 0000 | 0f1f 8000 
+
+  0x000001ab2424a87c: ;   {optimized virtual_call}
+  0x000001ab2424a87c: 0000 00e8 
+
+  0x000001ab2424a880: ; ImmutableOopMap {}
+                      ;*invokevirtual finishedDispatching {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.event.InvocationEvent::dispatch@54 (line 326)
+  0x000001ab2424a880: 1ceb 0200 
+
+  0x000001ab2424a884: ;   {post_call_nop}
+  0x000001ab2424a884: 0f1f 8400 | 7c05 0002 
+
+  0x000001ab2424a88c: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a88c: 48b8 001f | 9139 ab01 | 0000 ff80 | 3802 0000 | 4883 c430 
+
+  0x000001ab2424a8a0: ;   {poll_return}
+  0x000001ab2424a8a0: 5d49 3b67 | 280f 87f6 | 0000 00c3 | 488b 5424 | 1849 8b87 | 8805 0000 | 4d33 d24d | 8997 8805 
+  0x000001ab2424a8c0: 0000 4d33 | d24d 8997 | 9005 0000 
+
+  0x000001ab2424a8cc: ;   {metadata(method data for {method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a8cc: 4c8b c248 | be00 1f91 | 39ab 0100 | 0048 8386 | 5002 0000 | 0141 b801 | 0000 0048 | 8944 2420 
+  0x000001ab2424a8ec: ;   {optimized virtual_call}
+  0x000001ab2424a8ec: 6666 90e8 
+
+  0x000001ab2424a8f0: ; ImmutableOopMap {[32]=Oop }
+                      ;*invokevirtual finishedDispatching {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.event.InvocationEvent::dispatch@63 (line 326)
+  0x000001ab2424a8f0: ec44 2207 
+
+  0x000001ab2424a8f4: ;   {post_call_nop}
+  0x000001ab2424a8f4: 0f1f 8400 | ec05 0003 | 488b 4424 | 20e9 ce00 
+
+  0x000001ab2424a904: ;   {metadata({method} {0x000001ab396a1f88} 'dispatch' '()V' in 'java/awt/event/InvocationEvent')}
+  0x000001ab2424a904: 0000 49ba | 801f 6a39 | ab01 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001ab2424a91c: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab2424a91c: ffe8 3e68 
+
+  0x000001ab2424a920: ; ImmutableOopMap {rdx=Oop [24]=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.event.InvocationEvent::dispatch@-1 (line 311)
+  0x000001ab2424a920: 2f07 e940 
+
+  0x000001ab2424a924: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab2424a924: fbff ffe8 
+
+  0x000001ab2424a928: ; ImmutableOopMap {rdx=Oop rsi=Oop [24]=Oop }
+                      ;*invokeinterface run {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.event.InvocationEvent::dispatch@11 (line 313)
+  0x000001ab2424a928: 3414 2f07 
+
+  0x000001ab2424a92c: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab2424a92c: e82f 142f 
+
+  0x000001ab2424a930: ; ImmutableOopMap {rdx=Oop rsi=Oop [24]=Oop }
+                      ;*invokeinterface run {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.event.InvocationEvent::dispatch@47 (line 323)
+  0x000001ab2424a930: 0748 8904 
+
+  0x000001ab2424a934: ;   {runtime_call C1 Runtime throw_class_cast_exception_blob}
+  0x000001ab2424a934: 24e8 2638 
+
+  0x000001ab2424a938: ; ImmutableOopMap {rax=Oop rdx=Oop [24]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.event.InvocationEvent::dispatch@29 (line 317)
+  0x000001ab2424a938: 2f07 8b72 | 3448 83fe | 000f 84c1 | feff ff48 
+
+  0x000001ab2424a948: ;   {runtime_call g1_pre_barrier_slow}
+  0x000001ab2424a948: 8934 24e8 | 106e 2f07 | e9b3 feff | ff49 83f8 | 000f 84c4 | feff ff48 
+
+  0x000001ab2424a960: ;   {runtime_call g1_post_barrier_slow}
+  0x000001ab2424a960: 8914 24e8 | f870 2f07 | e9b6 feff | ff44 8b42 | 3849 83f8 | 000f 84b6 | feff ff4c 
+
+  0x000001ab2424a97c: ;   {runtime_call g1_pre_barrier_slow}
+  0x000001ab2424a97c: 8904 24e8 | dc6d 2f07 | e9a8 feff | ff48 83f8 | 000f 84b9 | feff ff48 
+
+  0x000001ab2424a994: ;   {runtime_call g1_post_barrier_slow}
+  0x000001ab2424a994: 8914 24e8 | c470 2f07 | e9ab feff 
+
+  0x000001ab2424a9a0: ;   {internal_word}
+  0x000001ab2424a9a0: ff49 baa1 | a824 24ab | 0100 004d | 8997 e004 
+
+  0x000001ab2424a9b0: ;   {runtime_call SafepointBlob}
+  0x000001ab2424a9b0: 0000 e9a9 | 6522 0749 | 8b87 8805 | 0000 49c7 | 8788 0500 | 0000 0000 | 0049 c787 | 9005 0000 
+  0x000001ab2424a9d0: 0000 0000 | 4883 c430 
+
+  0x000001ab2424a9d8: ;   {runtime_call C1 Runtime unwind_exception_blob}
+  0x000001ab2424a9d8: 5de9 8204 | 2f07 f4f4 
+[Stub Code]
+  0x000001ab2424a9e0: ;   {other}
+  0x000001ab2424a9e0: 0f1f 4400 
+
+  0x000001ab2424a9e4: ;   {static_stub}
+  0x000001ab2424a9e4: 0048 bb00 | 0000 0000 
+
+  0x000001ab2424a9ec: ;   {runtime_call nmethod}
+  0x000001ab2424a9ec: 0000 00e9 | fbff ffff 
+
+  0x000001ab2424a9f4: ;   {static_stub}
+  0x000001ab2424a9f4: 9048 bb00 | 0000 0000 
+
+  0x000001ab2424a9fc: ;   {runtime_call nmethod}
+  0x000001ab2424a9fc: 0000 00e9 | fbff ffff 
+
+  0x000001ab2424aa04: ;   {static_stub}
+  0x000001ab2424aa04: 48bb 8023 | 6a39 ab01 
+
+  0x000001ab2424aa0c: ;   {runtime_call I2C/C2I adapters}
+  0x000001ab2424aa0c: 0000 e9a3 
+
+  0x000001ab2424aa10: ;   {runtime_call C1 Runtime handle_exception_from_callee_blob}
+  0x000001ab2424aa10: ae22 07e8 | 4831 2f07 
+
+  0x000001ab2424aa18: ;   {external_word}
+  0x000001ab2424aa18: 48b9 4808 | 5a35 f87f | 0000 4883 
+
+  0x000001ab2424aa24: ;   {runtime_call}
+  0x000001ab2424aa24: e4f0 48b8 | 008d 1d35 | f87f 0000 
+
+  0x000001ab2424aa30: ;   {section_word}
+  0x000001ab2424aa30: ffd0 f449 | ba33 aa24 | 24ab 0100 
+
+  0x000001ab2424aa3c: ;   {runtime_call DeoptimizationBlob}
+  0x000001ab2424aa3c: 0041 52e9 | 1c68 2207 | f4f4 f4f4 
+[/MachCode]
+
+
+Compiled method (c1) 6078692 1728       3       java.awt.EventQueue::dispatchEventImpl (139 bytes)
+ total in heap  [0x000001ab24232588,0x000001ab242346b0] = 8488
+ main code      [0x000001ab24232680,0x000001ab24234590] = 7952
+ stub code      [0x000001ab24234590,0x000001ab242346a0] = 272
+ oops           [0x000001ab242346a0,0x000001ab242346b0] = 16
+ mutable data [0x000001ab3dc22c80,0x000001ab3dc22ff0] = 880
+ relocation     [0x000001ab3dc22c80,0x000001ab3dc22f28] = 680
+ metadata       [0x000001ab3dc22f28,0x000001ab3dc22ff0] = 200
+ immutable data [0x000001ab3dc224f0,0x000001ab3dc22c78] = 1928
+ dependencies   [0x000001ab3dc224f0,0x000001ab3dc22528] = 56
+ nul chk table  [0x000001ab3dc22528,0x000001ab3dc225a8] = 128
+ handler table  [0x000001ab3dc225a8,0x000001ab3dc22668] = 192
+ scopes pcs     [0x000001ab3dc22668,0x000001ab3dc22a48] = 992
+ scopes data    [0x000001ab3dc22a48,0x000001ab3dc22c78] = 560
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Instructions begin]
+  0x000001ab24232680: 6666 660f | 1f84 0000 | 0000 0066 | 6666 9066 | 6690 448b | 5208 443b 
+
+  0x000001ab24232698: ;   {runtime_call Shared Runtime ic_miss_blob}
+  0x000001ab24232698: 5008 0f85 | 40c4 2307 
+[Verified Entry Point]
+  0x000001ab242326a0: 8984 2400 | 80ff ff55 | 4881 ecd0 | 0000 0090 | 4181 7f20 | 0100 0000 
+
+  0x000001ab242326b8: ;   {runtime_call Stub::method_entry_barrier}
+  0x000001ab242326b8: 7405 e841 | 1b22 074c | 8984 24a8 
+
+  0x000001ab242326c4: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242326c4: 0000 0048 | bec0 3793 | 39ab 0100 | 008b be90 | 0000 0083 | c702 89be | 9000 0000 | 81e7 fe07 
+  0x000001ab242326e4: 0000 85ff | 0f84 6a1a | 0000 41c6 | 401a 014d 
+
+  0x000001ab242326f4: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242326f4: 85c0 48bb | c037 9339 | ab01 0000 | 750c 808b | d100 0000 | 01e9 c300 | 0000 418b | 4008 41ba 
+  0x000001ab24232714: 0000 001a | 4903 c248 | 3b83 e000 | 0000 750d | 4883 83e8 | 0000 0001 | e960 0000 | 0048 3b83 
+  0x000001ab24232734: f000 0000 | 750d 4883 | 83f8 0000 | 0001 e94a | 0000 0048 | 83bb e000 | 0000 0075 | 1748 8983 
+  0x000001ab24232754: e000 0000 | 48c7 83e8 | 0000 0001 | 0000 00e9 | 2900 0000 | 4883 bbf0 | 0000 0000 | 7517 4889 
+  0x000001ab24232774: 83f0 0000 | 0048 c783 | f800 0000 | 0100 0000 | e908 0000 | 0048 8383 | d800 0000 
+
+  0x000001ab24232790: ;   {metadata('java/awt/ActiveEvent')}
+  0x000001ab24232790: 0148 b890 | 176a 39ab | 0100 0041 | 8b58 0841 | ba00 0000 | 1a49 03da | 483b 4320 | 0f84 2400 
+  0x000001ab242327b0: 0000 483b | d80f 841b | 0000 0053 
+
+  0x000001ab242327bc: ;   {runtime_call C1 Runtime slow_subtype_check_blob}
+  0x000001ab242327bc: 50e8 9ebf | 3007 5b5b | 85db 0f84 | 0500 0000 | e905 0000 | 0048 33f6 | eb05 be01 | 0000 0085 
+  0x000001ab242327dc: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242327dc: f648 bec0 | 3793 39ab | 0100 00bf | 1801 0000 | 7505 bf08 | 0100 0048 | 8b1c 3e48 | 8d5b 0148 
+  0x000001ab242327fc: 891c 3e0f | 8523 1500 | 004d 85c9 
+
+  0x000001ab24232808: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24232808: 48bb c037 | 9339 ab01 | 0000 750c | 808b c901 | 0000 01e9 | a900 0000 | 418b 4108 | 41ba 0000 
+  0x000001ab24232828: 001a 4903 | c248 3b83 | d801 0000 | 750d 4883 | 83e0 0100 | 0001 e960 | 0000 0048 | 3b83 e801 
+  0x000001ab24232848: 0000 750d | 4883 83f0 | 0100 0001 | e94a 0000 | 0048 83bb | d801 0000 | 0075 1748 | 8983 d801 
+  0x000001ab24232868: 0000 48c7 | 83e0 0100 | 0001 0000 | 00e9 2900 | 0000 4883 | bbe8 0100 | 0000 7517 | 4889 83e8 
+  0x000001ab24232888: 0100 0048 | c783 f001 | 0000 0100 | 0000 e908 | 0000 0048 | 8383 d001 
+
+  0x000001ab242328a0: ;   {metadata('java/awt/Component')}
+  0x000001ab242328a0: 0000 0148 | b820 b405 | 39ab 0100 | 0041 8b59 | 0841 ba00 | 0000 1a49 | 03da 483b | 4338 0f85 
+  0x000001ab242328c0: 0500 0000 | e905 0000 | 0048 33f6 | eb05 be01 | 0000 0085 
+
+  0x000001ab242328d4: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242328d4: f648 bec0 | 3793 39ab | 0100 00bf | 0002 0000 | 7405 bf10 | 0200 0048 | 8b1c 3e48 | 8d5b 0148 
+  0x000001ab242328f4: 891c 3e0f | 84bc 0600 | 004d 85c9 
+
+  0x000001ab24232900: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24232900: 48bf c037 | 9339 ab01 | 0000 750c | 808f 1902 | 0000 01e9 | a900 0000 | 418b 5908 | 41ba 0000 
+  0x000001ab24232920: 001a 4903 | da48 3b9f | 2802 0000 | 750d 4883 | 8730 0200 | 0001 e960 | 0000 0048 | 3b9f 3802 
+  0x000001ab24232940: 0000 750d | 4883 8740 | 0200 0001 | e94a 0000 | 0048 83bf | 2802 0000 | 0075 1748 | 899f 2802 
+  0x000001ab24232960: 0000 48c7 | 8730 0200 | 0001 0000 | 00e9 2900 | 0000 4883 | bf38 0200 | 0000 7517 | 4889 9f38 
+  0x000001ab24232980: 0200 0048 | c787 4002 | 0000 0100 | 0000 e908 | 0000 0048 | 8387 2002 
+
+  0x000001ab24232998: ;   {metadata('java/awt/Component')}
+  0x000001ab24232998: 0000 0148 | bb20 b405 | 39ab 0100 | 0041 8b79 | 0841 ba00 | 0000 1a49 | 03fa 483b | 5f38 0f85 
+  0x000001ab242329b8: c217 0000 | e900 0000 | 0049 8bd1 
+
+  0x000001ab242329c4: ; implicit exception: dispatches to 0x000001ab24234187
+  0x000001ab242329c4: 483b 0248 
+
+  0x000001ab242329c8: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242329c8: 8bf2 48bf | c037 9339 | ab01 0000 | 8b76 0841 | ba00 0000 | 1a49 03f2 | 483b b758 | 0200 0075 
+  0x000001ab242329e8: 0d48 8387 | 6002 0000 | 01e9 6000 | 0000 483b | b768 0200 | 0075 0d48 | 8387 7002 | 0000 01e9 
+  0x000001ab24232a08: 4a00 0000 | 4883 bf58 | 0200 0000 | 7517 4889 | b758 0200 | 0048 c787 | 6002 0000 | 0100 0000 
+  0x000001ab24232a28: e929 0000 | 0048 83bf | 6802 0000 | 0075 1748 | 89b7 6802 | 0000 48c7 | 8770 0200 | 0001 0000 
+  0x000001ab24232a48: 00e9 0800 | 0000 4883 | 8750 0200 
+
+  0x000001ab24232a54: ;   {metadata(method data for {method} {0x000001ab3904e780} 'dispatchEvent' '(Ljava/awt/AWTEvent;)V' in 'java/awt/Component')}
+  0x000001ab24232a54: 0001 48be | 303e 9339 | ab01 0000 | 8bbe 9000 | 0000 83c7 | 0289 be90 | 0000 0081 | e7fe ff1f 
+  0x000001ab24232a74: 0085 ff0f | 840f 1700 | 0048 8bf2 
+
+  0x000001ab24232a80: ;   {metadata(method data for {method} {0x000001ab3904e780} 'dispatchEvent' '(Ljava/awt/AWTEvent;)V' in 'java/awt/Component')}
+  0x000001ab24232a80: 48bf 303e | 9339 ab01 | 0000 8b76 | 0841 ba00 | 0000 1a49 | 03f2 483b | b7e0 0000 | 0075 0d48 
+  0x000001ab24232aa0: 8387 e800 | 0000 01e9 | 6000 0000 | 483b b7f0 | 0000 0075 | 0d48 8387 | f800 0000 | 01e9 4a00 
+  0x000001ab24232ac0: 0000 4883 | bfe0 0000 | 0000 7517 | 4889 b7e0 | 0000 0048 | c787 e800 | 0000 0100 | 0000 e929 
+  0x000001ab24232ae0: 0000 0048 | 83bf f000 | 0000 0075 | 1748 89b7 | f000 0000 | 48c7 87f8 | 0000 0001 | 0000 00e9 
+  0x000001ab24232b00: 0800 0000 | 4883 87d8 | 0000 0001 | 498b f04c | 8bc6 6666 | 9048 b890 | cdb9 3dab 
+
+  0x000001ab24232b1c: ;   {virtual_call}
+  0x000001ab24232b1c: 0100 00e8 
+
+  0x000001ab24232b20: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokevirtual dispatchEventImpl {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.Component::dispatchEvent@2 (line 4790)
+                      ; - java.awt.EventQueue::dispatchEventImpl@41 (line 725)
+  0x000001ab24232b20: 9ccd 5207 
+
+  0x000001ab24232b24: ;   {post_call_nop}
+  0x000001ab24232b24: 0f1f 8400 | 9c05 0000 | 4c8b 8424 | a800 0000 
+
+  0x000001ab24232b34: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24232b34: 48be c037 | 9339 ab01 | 0000 458b | 4008 41ba | 0000 001a | 4d03 c24c | 3b86 8802 | 0000 750d 
+  0x000001ab24232b54: 4883 8690 | 0200 0001 | e960 0000 | 004c 3b86 | 9802 0000 | 750d 4883 | 86a0 0200 | 0001 e94a 
+  0x000001ab24232b74: 0000 0048 | 83be 8802 | 0000 0075 | 174c 8986 | 8802 0000 | 48c7 8690 | 0200 0001 | 0000 00e9 
+  0x000001ab24232b94: 2900 0000 | 4883 be98 | 0200 0000 | 7517 4c89 | 8698 0200 | 0048 c786 | a002 0000 | 0100 0000 
+  0x000001ab24232bb4: e908 0000 | 0048 8386 | 8002 0000 
+
+  0x000001ab24232bc0: ;   {metadata(method data for {method} {0x000001ab390fe280} 'dispatched' '()V' in 'java/awt/AWTEvent')}
+  0x000001ab24232bc0: 0148 be80 | 3f93 39ab | 0100 008b | be90 0000 | 0083 c702 | 89be 9000 | 0000 81e7 | feff 1f00 
+  0x000001ab24232be0: 85ff 0f84 | c515 0000 | 4c8b 8424 | a800 0000 
+
+  0x000001ab24232bf0: ;   {metadata(method data for {method} {0x000001ab390fe280} 'dispatched' '()V' in 'java/awt/AWTEvent')}
+  0x000001ab24232bf0: 4d85 c048 | bb80 3f93 | 39ab 0100 | 0075 0c80 | 8bd1 0000 | 0001 e9a9 | 0000 0041 | 8b40 0841 
+  0x000001ab24232c10: ba00 0000 | 1a49 03c2 | 483b 83e0 | 0000 0075 | 0d48 8383 | e800 0000 | 01e9 6000 | 0000 483b 
+  0x000001ab24232c30: 83f0 0000 | 0075 0d48 | 8383 f800 | 0000 01e9 | 4a00 0000 | 4883 bbe0 | 0000 0000 | 7517 4889 
+  0x000001ab24232c50: 83e0 0000 | 0048 c783 | e800 0000 | 0100 0000 | e929 0000 | 0048 83bb | f000 0000 | 0075 1748 
+  0x000001ab24232c70: 8983 f000 | 0000 48c7 | 83f8 0000 | 0001 0000 | 00e9 0800 | 0000 4883 | 83d8 0000 
+
+  0x000001ab24232c8c: ;   {metadata('java/awt/event/InputEvent')}
+  0x000001ab24232c8c: 0001 48b8 | 88ee 0f39 | ab01 0000 | 418b 5808 | 41ba 0000 | 001a 4903 | da48 3b43 | 500f 8505 
+  0x000001ab24232cac: 0000 00e9 | 0500 0000 | 4833 f6eb | 05be 0100 | 0000 85f6 
+
+  0x000001ab24232cc0: ;   {metadata(method data for {method} {0x000001ab390fe280} 'dispatched' '()V' in 'java/awt/AWTEvent')}
+  0x000001ab24232cc0: 48be 803f | 9339 ab01 | 0000 bf08 | 0100 0074 | 05bf 1801 | 0000 488b | 1c3e 488d | 5b01 4889 
+  0x000001ab24232ce0: 1c3e 0f84 | 4d14 0000 
+
+  0x000001ab24232ce8: ;   {metadata(method data for {method} {0x000001ab390fe280} 'dispatched' '()V' in 'java/awt/AWTEvent')}
+  0x000001ab24232ce8: 48be 803f | 9339 ab01 | 0000 4883 | 8628 0100 
+
+  0x000001ab24232cf8: ;   {metadata(method data for {method} {0x000001ab390daad0} 'getInputEventAccessor' '()Lsun/awt/AWTAccessor$InputEventAccessor;' in 'sun/awt/AWTAccessor')}
+  0x000001ab24232cf8: 0001 48be | 5841 9339 | ab01 0000 | 8bbe 9000 | 0000 83c7 | 0289 be90 | 0000 0081 | e7fe ff1f 
+  0x000001ab24232d18: 0085 ff0f | 84ad 1400 
+
+  0x000001ab24232d20: ;   {oop(a 'java/lang/Class'{0x000000008c956b60} = 'sun/awt/AWTAccessor')}
+  0x000001ab24232d20: 0048 be60 | 6b95 8c00 | 0000 008b | b68c 0000 | 0048 85f6 
+
+  0x000001ab24232d34: ;   {metadata(method data for {method} {0x000001ab390daad0} 'getInputEventAccessor' '()Lsun/awt/AWTAccessor$InputEventAccessor;' in 'sun/awt/AWTAccessor')}
+  0x000001ab24232d34: 48bf 5841 | 9339 ab01 | 0000 bbd8 | 0000 0075 | 05bb e800 | 0000 488b | 041f 488d | 4001 4889 
+  0x000001ab24232d54: 041f 0f85 | 8812 0000 
+
+  0x000001ab24232d5c: ;   {metadata(method data for {method} {0x000001ab390daad0} 'getInputEventAccessor' '()Lsun/awt/AWTAccessor$InputEventAccessor;' in 'sun/awt/AWTAccessor')}
+  0x000001ab24232d5c: 48be 5841 | 9339 ab01 | 0000 4883 | 86f8 0000 
+
+  0x000001ab24232d6c: ;   {metadata(method data for {method} {0x000001ab390dd290} 'ensureClassInitialized' '(Ljava/lang/Class;)V' in 'sun/awt/AWTAccessor')}
+  0x000001ab24232d6c: 0001 48be | a0d6 6b39 | ab01 0000 | 8bbe 9000 | 0000 83c7 | 0289 be90 | 0000 0081 | e7fe ff1f 
+  0x000001ab24232d8c: 0085 ff0f | 845a 1400 
+
+  0x000001ab24232d94: ;   {metadata(method data for {method} {0x000001ab390dd290} 'ensureClassInitialized' '(Ljava/lang/Class;)V' in 'sun/awt/AWTAccessor')}
+  0x000001ab24232d94: 0048 bea0 | d66b 39ab | 0100 0048 | 8386 d800 
+
+  0x000001ab24232da4: ;   {metadata(method data for {method} {0x000000001a478568} 'lookup' '()Ljava/lang/invoke/MethodHandles$Lookup;' in 'java/lang/invoke/MethodHandles')}
+  0x000001ab24232da4: 0000 0148 | be98 d86b | 39ab 0100 | 008b be90 | 0000 0083 | c702 89be | 9000 0000 | 81e7 feff 
+  0x000001ab24232dc4: 1f00 85ff | 0f84 4214 
+
+  0x000001ab24232dcc: ;   {metadata(method data for {method} {0x000000001a478568} 'lookup' '()Ljava/lang/invoke/MethodHandles$Lookup;' in 'java/lang/invoke/MethodHandles')}
+  0x000001ab24232dcc: 0000 48be | 98d8 6b39 | ab01 0000 | 4883 86d8 | 0000 0001 | 0f1f 8000 
+
+  0x000001ab24232de4: ;   {static_call}
+  0x000001ab24232de4: 0000 00e8 
+
+  0x000001ab24232de8: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokestatic getCallerClass {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.MethodHandles::lookup@0 (line 125)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24232de8: f4c5 2307 
+
+  0x000001ab24232dec: ;   {post_call_nop}
+  0x000001ab24232dec: 0f1f 8400 | 6408 0001 | 4c8b c04d 
+
+  0x000001ab24232df8: ;   {metadata(method data for {method} {0x000000001a478568} 'lookup' '()Ljava/lang/invoke/MethodHandles$Lookup;' in 'java/lang/invoke/MethodHandles')}
+  0x000001ab24232df8: 85c0 48ba | 98d8 6b39 | ab01 0000 | bef8 0000 | 0074 05be | e800 0000 | 488b 3c32 | 488d 7f01 
+  0x000001ab24232e18: 4889 3c32 | 0f84 ed10 
+
+  0x000001ab24232e20: ;   {metadata('java/lang/invoke/MethodHandles$Lookup')}
+  0x000001ab24232e20: 0000 48ba | c8bb 201a | 0000 0000 | 498b 87c8 | 0100 0048 | 8d78 2049 | 3bbf d801 | 0000 0f87 
+  0x000001ab24232e40: ed13 0000 | 4989 bfc8 | 0100 0048 | c700 0100 | 0000 488b | ca41 ba00 | 0000 1a49 | 2bca 8948 
+  0x000001ab24232e60: 0848 33c9 | 8948 0c48 | 33c9 4889 | 4810 4889 | 4818 4c8b 
+
+  0x000001ab24232e74: ;   {metadata(method data for {method} {0x000000001a478568} 'lookup' '()Ljava/lang/invoke/MethodHandles$Lookup;' in 'java/lang/invoke/MethodHandles')}
+  0x000001ab24232e74: c848 bf98 | d86b 39ab | 0100 0048 | 8387 1801 
+
+  0x000001ab24232e84: ;   {metadata(method data for {method} {0x000000001a47c818} '<init>' '(Ljava/lang/Class;)V' in 'java/lang/invoke/MethodHandles$Lookup')}
+  0x000001ab24232e84: 0000 0149 | b980 dc6b | 39ab 0100 | 0041 8bb9 | 9000 0000 | 83c7 0241 | 89b9 9000 | 0000 81e7 
+  0x000001ab24232ea4: feff 1f00 | 85ff 0f84 | 8e13 0000 
+
+  0x000001ab24232eb0: ;   {metadata(method data for {method} {0x000000001a47c818} '<init>' '(Ljava/lang/Class;)V' in 'java/lang/invoke/MethodHandles$Lookup')}
+  0x000001ab24232eb0: 4c8b c848 | bf80 dc6b | 39ab 0100 | 0048 8387 | d800 0000 
+
+  0x000001ab24232ec4: ;   {oop(nullptr)}
+  0x000001ab24232ec4: 0149 b900 | 0000 0000 | 0000 00bf | 5f00 0000 | 488b d048 | 8984 24b0 
+
+  0x000001ab24232edc: ;   {optimized virtual_call}
+  0x000001ab24232edc: 0000 00e8 
+
+  0x000001ab24232ee0: ; ImmutableOopMap {[168]=Oop [176]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.MethodHandles$Lookup::<init>@5 (line 1533)
+                      ; - java.lang.invoke.MethodHandles::lookup@23 (line 129)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24232ee0: fcbe 2307 
+
+  0x000001ab24232ee4: ;   {post_call_nop}
+  0x000001ab24232ee4: 0f1f 8400 | 5c09 0002 | 488b 8424 | b000 0000 
+
+  0x000001ab24232ef4: ;   {metadata(method data for {method} {0x000001ab390dd290} 'ensureClassInitialized' '(Ljava/lang/Class;)V' in 'sun/awt/AWTAccessor')}
+  0x000001ab24232ef4: 4c8b c048 | baa0 d66b | 39ab 0100 | 0045 8b40 | 0841 ba00 | 0000 1a4d | 03c2 4c3b | 82f0 0000 
+  0x000001ab24232f14: 0075 0d48 | 8382 f800 | 0000 01e9 | 6000 0000 | 4c3b 8200 | 0100 0075 | 0d48 8382 | 0801 0000 
+  0x000001ab24232f34: 01e9 4a00 | 0000 4883 | baf0 0000 | 0000 7517 | 4c89 82f0 | 0000 0048 | c782 f800 | 0000 0100 
+  0x000001ab24232f54: 0000 e929 | 0000 0048 | 83ba 0001 | 0000 0075 | 174c 8982 | 0001 0000 | 48c7 8208 | 0100 0001 
+  0x000001ab24232f74: 0000 00e9 | 0800 0000 | 4883 82e8 | 0000 0001 
+
+  0x000001ab24232f84: ;   {oop(a 'java/lang/Class'{0x000000008c71ab48} = 'java/awt/event/InputEvent')}
+  0x000001ab24232f84: 49b8 48ab | 718c 0000 | 0000 488b | d066 0f1f 
+
+  0x000001ab24232f94: ;   {optimized virtual_call}
+  0x000001ab24232f94: 4400 00e8 
+
+  0x000001ab24232f98: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokevirtual ensureInitialized {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@4 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24232f98: 44be 2307 
+
+  0x000001ab24232f9c: ;   {post_call_nop}
+  0x000001ab24232f9c: 0f1f 8400 | 140a 0003 
+
+  0x000001ab24232fa4: ;   {metadata(method data for {method} {0x000001ab390dd290} 'ensureClassInitialized' '(Ljava/lang/Class;)V' in 'sun/awt/AWTAccessor')}
+  0x000001ab24232fa4: 48ba a0d6 | 6b39 ab01 | 0000 ff82 | 1801 0000 | e91b 1000 | 004d 85c9 
+
+  0x000001ab24232fbc: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24232fbc: 48bb c037 | 9339 ab01 | 0000 750c | 808b c102 | 0000 01e9 | a800 0000 | 418b 4108 | 41ba 0000 
+  0x000001ab24232fdc: 001a 4903 | c248 3b83 | d002 0000 | 750d 4883 | 83d8 0200 | 0001 e960 | 0000 0048 | 3b83 e002 
+  0x000001ab24232ffc: 0000 750d | 4883 83e8 | 0200 0001 | e94a 0000 | 0048 83bb | d002 0000 | 0075 1748 | 8983 d002 
+  0x000001ab2423301c: 0000 48c7 | 83d8 0200 | 0001 0000 | 00e9 2900 | 0000 4883 | bbe0 0200 | 0000 7517 | 4889 83e0 
+  0x000001ab2423303c: 0200 0048 | c783 e802 | 0000 0100 | 0000 e908 | 0000 0048 | 8383 c802 
+
+  0x000001ab24233054: ;   {metadata('java/awt/MenuComponent')}
+  0x000001ab24233054: 0000 0148 | b850 3e8e | 39ab 0100 | 0041 8b79 | 0841 ba00 | 0000 1a49 | 03fa 483b | c70f 8505 
+  0x000001ab24233074: 0000 00e9 | 0500 0000 | 4833 f6eb | 05be 0100 | 0000 85f6 
+
+  0x000001ab24233088: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233088: 48be c037 | 9339 ab01 | 0000 bf08 | 0300 0075 | 05bf f802 | 0000 488b | 1c3e 488d | 5b01 4889 
+  0x000001ab242330a8: 1c3e 0f85 | e00a 0000 
+
+  0x000001ab242330b0: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242330b0: 4d85 c948 | bbc0 3793 | 39ab 0100 | 0075 0c80 | 8b89 0300 | 0001 e9d1 | 0000 0041 | 8b41 0841 
+  0x000001ab242330d0: ba00 0000 | 1a49 03c2 | 483b 8398 | 0300 0075 | 0d48 8383 | a003 0000 | 01e9 6000 | 0000 483b 
+  0x000001ab242330f0: 83a8 0300 | 0075 0d48 | 8383 b003 | 0000 01e9 | 4a00 0000 | 4883 bb98 | 0300 0000 | 7517 4889 
+  0x000001ab24233110: 8398 0300 | 0048 c783 | a003 0000 | 0100 0000 | e929 0000 | 0048 83bb | a803 0000 | 0075 1748 
+  0x000001ab24233130: 8983 a803 | 0000 48c7 | 83b0 0300 | 0001 0000 | 00e9 0800 | 0000 4883 | 8390 0300 | 0001 6690 
+  0x000001ab24233150: ;   {other}
+  0x000001ab24233150: e919 1100 | 0000 0000 | 0000 418b | 5908 41ba | 0000 001a | 4903 da48 | 3bd8 0f84 | 3100 0000 
+  0x000001ab24233170: 8b78 1448 | 3b04 3b0f | 8424 0000 | 0083 ff20 | 0f85 1600 | 0000 5350 
+
+  0x000001ab24233188: ;   {runtime_call C1 Runtime slow_subtype_check_blob}
+  0x000001ab24233188: e8d3 b530 | 075b 5885 | c00f 8405 | 0000 00e9 | 0500 0000 | 4833 f6eb | 05be 0100 | 0000 85f6 
+  0x000001ab242331a8: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242331a8: 48be c037 | 9339 ab01 | 0000 bfd0 | 0300 0075 | 05bf c003 | 0000 488b | 1c3e 488d | 5b01 4889 
+  0x000001ab242331c8: 1c3e 0f85 | 8608 0000 
+
+  0x000001ab242331d0: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242331d0: 4d85 c948 | bbc0 3793 | 39ab 0100 | 0075 0c80 | 8b51 0400 | 0001 e9a8 | 0000 0041 | 8b41 0841 
+  0x000001ab242331f0: ba00 0000 | 1a49 03c2 | 483b 8360 | 0400 0075 | 0d48 8383 | 6804 0000 | 01e9 6000 | 0000 483b 
+  0x000001ab24233210: 8370 0400 | 0075 0d48 | 8383 7804 | 0000 01e9 | 4a00 0000 | 4883 bb60 | 0400 0000 | 7517 4889 
+  0x000001ab24233230: 8360 0400 | 0048 c783 | 6804 0000 | 0100 0000 | e929 0000 | 0048 83bb | 7004 0000 | 0075 1748 
+  0x000001ab24233250: 8983 7004 | 0000 48c7 | 8378 0400 | 0001 0000 | 00e9 0800 | 0000 4883 | 8358 0400 
+
+  0x000001ab2423326c: ;   {metadata('sun/awt/AWTAutoShutdown')}
+  0x000001ab2423326c: 0001 48b8 | f08e 021b | 0000 0000 | 418b 7908 | 41ba 0000 | 001a 4903 | fa48 3bc7 | 0f85 0500 
+  0x000001ab2423328c: 0000 e905 | 0000 0048 | 33f6 eb05 | be01 0000 
+
+  0x000001ab2423329c: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab2423329c: 0085 f648 | bec0 3793 | 39ab 0100 | 00bf 8804 | 0000 7405 | bf98 0400 | 0048 8b1c | 3e48 8d5b 
+  0x000001ab242332bc: 0148 891c | 3e0f 8438 | 0100 0048 
+
+  0x000001ab242332c8: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242332c8: 8bf2 48bf | c037 9339 | ab01 0000 | 4883 87a8 | 0400 0001 
+
+  0x000001ab242332dc: ;   {metadata(method data for {method} {0x000001ab3916fc70} 'noEvents' '()Z' in 'java/awt/EventQueue')}
+  0x000001ab242332dc: 48be a043 | 9339 ab01 | 0000 8bbe | 9000 0000 | 83c7 0289 | be90 0000 | 0081 e7fe | ff1f 0085 
+  0x000001ab242332fc: ff0f 8475 | 0f00 00be | 0000 0000 | e984 0000 | 0066 6690 | 8b7a 203b | 770c 0f83 | 870f 0000 
+  0x000001ab2423331c: 4863 de8b | 7c9f 108b | 7f0c 4885 
+
+  0x000001ab24233328: ;   {metadata(method data for {method} {0x000001ab3916fc70} 'noEvents' '()Z' in 'java/awt/EventQueue')}
+  0x000001ab24233328: ff48 bfa0 | 4393 39ab | 0100 00bb | 0801 0000 | 7505 bbf8 | 0000 0048 | 8b04 1f48 | 8d40 0148 
+  0x000001ab24233348: 8904 1f0f | 8570 0000 
+
+  0x000001ab24233350: ;   {metadata(method data for {method} {0x000001ab3916fc70} 'noEvents' '()Z' in 'java/awt/EventQueue')}
+  0x000001ab24233350: 00ff c648 | bfa0 4393 | 39ab 0100 | 008b 9f94 | 0000 0083 | c302 899f | 9400 0000 | 81e3 fe3f 
+  0x000001ab24233370: 0000 85db | 0f84 3c0f | 0000 4d8b 
+
+  0x000001ab2423337c: ; ImmutableOopMap {rdx=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.EventQueue::noEvents@24 (line 520)
+                      ; - java.awt.EventQueue::dispatchEventImpl@95 (line 732)
+                      ;   {poll}
+  0x000001ab2423337c: 5730 4185 
+
+  0x000001ab24233380: ;   {metadata(method data for {method} {0x000001ab3916fc70} 'noEvents' '()Z' in 'java/awt/EventQueue')}
+  0x000001ab24233380: 0248 bfa0 | 4393 39ab | 0100 00ff | 8718 0100 | 0083 fe04 
+
+  0x000001ab24233394: ;   {metadata(method data for {method} {0x000001ab3916fc70} 'noEvents' '()Z' in 'java/awt/EventQueue')}
+  0x000001ab24233394: 48bf a043 | 9339 ab01 | 0000 bbd8 | 0000 007d | 05bb e800 | 0000 488b | 041f 488d | 4001 4889 
+  0x000001ab242333b4: 041f 0f8d | 0f00 0000 | e94f ffff | ffbe 0000 | 0000 e905 | 0000 00be | 0100 0000 
+
+  0x000001ab242333d0: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242333d0: 85f6 48be | c037 9339 | ab01 0000 | bfd8 0400 | 0074 05bf | e804 0000 | 488b 1c3e | 488d 5b01 
+  0x000001ab242333f0: 4889 1c3e | 0f84 4b0d | 0000 e9d0 
+
+  0x000001ab242333fc: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242333fc: 0500 0048 | bac0 3793 | 39ab 0100 | 0048 8382 | 4005 0000 
+
+  0x000001ab24233410: ;   {metadata(method data for {method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab24233410: 0148 ba10 | 4693 39ab | 0100 008b | b290 0000 | 0083 c602 | 89b2 9000 | 0000 81e6 | feff 1f00 
+  0x000001ab24233430: 85f6 0f84 | 9f0e 0000 
+
+  0x000001ab24233438: ;   {oop(a 'java/lang/Class'{0x000000008c742738} = 'java/awt/EventQueue')}
+  0x000001ab24233438: 48ba 3827 | 748c 0000 | 0000 8b92 | 8000 0000 
+
+  0x000001ab24233448: ;   {metadata(method data for {method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab24233448: 4885 d248 | ba10 4693 | 39ab 0100 | 00be d800 | 0000 7505 | bee8 0000 | 0048 8b3c | 3248 8d7f 
+  0x000001ab24233468: 0148 893c | 320f 8564 
+
+  0x000001ab24233470: ;   {metadata(method data for {method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab24233470: 0000 0048 | ba10 4693 | 39ab 0100 | 0048 8382 | f800 0000 
+
+  0x000001ab24233484: ;   {oop("java.awt.event.EventQueue"{0x000000008bd00188})}
+  0x000001ab24233484: 0148 ba88 | 01d0 8b00 
+
+  0x000001ab2423348c: ;   {static_call}
+  0x000001ab2423348c: 0000 00e8 
+
+  0x000001ab24233490: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokestatic getLogger {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::getEventLog@8 (line 181)
+                      ; - java.awt.EventQueue::dispatchEventImpl@111 (line 736)
+  0x000001ab24233490: 4cbf 2307 
+
+  0x000001ab24233494: ;   {post_call_nop}
+  0x000001ab24233494: 0f1f 8400 | 0c0f 0005 
+
+  0x000001ab2423349c: ;   {oop(a 'java/lang/Class'{0x000000008c742738} = 'java/awt/EventQueue')}
+  0x000001ab2423349c: 49b8 3827 | 748c 0000 | 0000 410f | be57 4885 | d20f 8545 | 0e00 004c | 8bd0 4589 | 9080 0000 
+  0x000001ab242334bc: 00f0 8344 | 24c0 0049 | 8bd0 4833 | d048 c1ea | 1448 83fa | 000f 8540 
+
+  0x000001ab242334d4: ;   {oop(a 'java/lang/Class'{0x000000008c742738} = 'java/awt/EventQueue')}
+  0x000001ab242334d4: 0e00 0049 | b838 2774 | 8c00 0000 | 0045 8b80 | 8000 0000 
+
+  0x000001ab242334e8: ; implicit exception: dispatches to 0x000001ab2423432f
+  0x000001ab242334e8: 493b 0049 
+
+  0x000001ab242334ec: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242334ec: 8bd0 48be | c037 9339 | ab01 0000 
+
+  0x000001ab242334f8: ;   {metadata('sun/util/logging/PlatformLogger')}
+  0x000001ab242334f8: 49ba 78be | 001b 0000 | 0000 4c89 | 9658 0500 | 0048 8386 | 6005 0000 
+
+  0x000001ab24233510: ;   {metadata(method data for {method} {0x000001ab390acaf0} 'isLoggable' '(Lsun/util/logging/PlatformLogger$Level;)Z' in 'sun/util/logging/PlatformLogger')}
+  0x000001ab24233510: 0148 baf8 | 6f3e 39ab | 0100 008b | b290 0000 | 0083 c602 | 89b2 9000 | 0000 81e6 | feff 1f00 
+  0x000001ab24233530: 85f6 0f84 | fc0d 0000 
+
+  0x000001ab24233538: ;   {metadata(method data for {method} {0x000001ab390acaf0} 'isLoggable' '(Lsun/util/logging/PlatformLogger$Level;)Z' in 'sun/util/logging/PlatformLogger')}
+  0x000001ab24233538: 48ba f86f | 3e39 ab01 | 0000 ff82 | d800 0000 | 418b 500c 
+
+  0x000001ab2423354c: ; implicit exception: dispatches to 0x000001ab24234355
+  0x000001ab2423354c: 483b 024c 
+
+  0x000001ab24233550: ;   {metadata(method data for {method} {0x000001ab390acaf0} 'isLoggable' '(Lsun/util/logging/PlatformLogger$Level;)Z' in 'sun/util/logging/PlatformLogger')}
+  0x000001ab24233550: 8bc2 48be | f86f 3e39 | ab01 0000 | 458b 4008 | 41ba 0000 | 001a 4d03 | c24c 3b86 | 1001 0000 
+  0x000001ab24233570: 750d 4883 | 8618 0100 | 0001 e960 | 0000 004c | 3b86 2001 | 0000 750d | 4883 8628 | 0100 0001 
+  0x000001ab24233590: e94a 0000 | 0048 83be | 1001 0000 | 0075 174c | 8986 1001 | 0000 48c7 | 8618 0100 | 0001 0000 
+  0x000001ab242335b0: 00e9 2900 | 0000 4883 | be20 0100 | 0000 7517 | 4c89 8620 | 0100 0048 | c786 2801 | 0000 0100 
+  0x000001ab242335d0: 0000 e908 | 0000 0048 | 8386 0801 
+
+  0x000001ab242335dc: ;   {oop(a 'sun/util/logging/PlatformLogger$Level'{0x000000008c9376e0})}
+  0x000001ab242335dc: 0000 0149 | b8e0 7693 | 8c00 0000 | 000f 1f40 | 0048 b8b8 | cdb9 3dab 
+
+  0x000001ab242335f4: ;   {virtual_call}
+  0x000001ab242335f4: 0100 00e8 
+
+  0x000001ab242335f8: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokeinterface isLoggable {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.util.logging.PlatformLogger::isLoggable@17 (line 340)
+                      ; - java.awt.EventQueue::dispatchEventImpl@117 (line 736)
+  0x000001ab242335f8: e4ba 2307 
+
+  0x000001ab242335fc: ;   {post_call_nop}
+  0x000001ab242335fc: 0f1f 8400 | 7410 0006 | 83e0 0185 
+
+  0x000001ab24233608: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233608: c048 bac0 | 3793 39ab | 0100 00be | 8005 0000 | 7405 be90 | 0500 0048 | 8b3c 3248 | 8d7f 0148 
+  0x000001ab24233628: 893c 320f | 8414 0b00 
+
+  0x000001ab24233630: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233630: 0048 bac0 | 3793 39ab | 0100 0048 | 8382 a005 
+
+  0x000001ab24233640: ;   {metadata(method data for {method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab24233640: 0000 0148 | ba10 4693 | 39ab 0100 | 008b b290 | 0000 0083 | c602 89b2 | 9000 0000 | 81e6 feff 
+  0x000001ab24233660: 1f00 85f6 | 0f84 f00c 
+
+  0x000001ab24233668: ;   {oop(a 'java/lang/Class'{0x000000008c742738} = 'java/awt/EventQueue')}
+  0x000001ab24233668: 0000 48ba | 3827 748c | 0000 0000 | 8b92 8000 | 0000 4885 
+
+  0x000001ab2423367c: ;   {metadata(method data for {method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab2423367c: d248 ba10 | 4693 39ab | 0100 00be | d800 0000 | 7505 bee8 | 0000 0048 | 8b3c 3248 | 8d7f 0148 
+  0x000001ab2423369c: 893c 320f | 856a 0000 
+
+  0x000001ab242336a4: ;   {metadata(method data for {method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab242336a4: 0048 ba10 | 4693 39ab | 0100 0048 | 8382 f800 
+
+  0x000001ab242336b4: ;   {oop("java.awt.event.EventQueue"{0x000000008bd00188})}
+  0x000001ab242336b4: 0000 0148 | ba88 01d0 | 8b00 0000 | 0066 0f1f 
+
+  0x000001ab242336c4: ;   {static_call}
+  0x000001ab242336c4: 4400 00e8 
+
+  0x000001ab242336c8: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokestatic getLogger {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::getEventLog@8 (line 181)
+                      ; - java.awt.EventQueue::dispatchEventImpl@123 (line 737)
+  0x000001ab242336c8: 14bd 2307 
+
+  0x000001ab242336cc: ;   {post_call_nop}
+  0x000001ab242336cc: 0f1f 8400 | 4411 0007 
+
+  0x000001ab242336d4: ;   {oop(a 'java/lang/Class'{0x000000008c742738} = 'java/awt/EventQueue')}
+  0x000001ab242336d4: 48ba 3827 | 748c 0000 | 0000 410f | be77 4885 | f60f 8590 | 0c00 004c | 8bd0 4489 | 9280 0000 
+  0x000001ab242336f4: 00f0 8344 | 24c0 0048 | 8bf2 4833 | f048 c1ee | 1448 83fe | 000f 858a 
+
+  0x000001ab2423370c: ;   {oop(a 'java/lang/Class'{0x000000008c742738} = 'java/awt/EventQueue')}
+  0x000001ab2423370c: 0c00 0048 | ba38 2774 | 8c00 0000 | 008b b280 | 0000 0048 | 89b4 24b8 | 0000 004c | 8b84 24a8 
+  0x000001ab2423372c: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab2423372c: 0000 0048 | bac0 3793 | 39ab 0100 | 0048 8382 | b005 0000 
+
+  0x000001ab24233740: ;   {metadata(method data for {method} {0x000000001a4af7c8} 'valueOf' '(Ljava/lang/Object;)Ljava/lang/String;' in 'java/lang/String')}
+  0x000001ab24233740: 0148 ba08 | be1f 39ab | 0100 008b | ba90 0000 | 0083 c702 | 89ba 9000 | 0000 81e7 | feff 1f00 
+  0x000001ab24233760: 85ff 0f84 | 490c 0000 
+
+  0x000001ab24233768: ;   {metadata(method data for {method} {0x000000001a4af7c8} 'valueOf' '(Ljava/lang/Object;)Ljava/lang/String;' in 'java/lang/String')}
+  0x000001ab24233768: 4d85 c048 | ba08 be1f | 39ab 0100 | 00bf d800 | 0000 7505 | bfe8 0000 | 0048 8b1c | 3a48 8d5b 
+  0x000001ab24233788: 0148 891c | 3a0f 851f 
+
+  0x000001ab24233790: ;   {metadata(method data for {method} {0x000000001a4af7c8} 'valueOf' '(Ljava/lang/Object;)Ljava/lang/String;' in 'java/lang/String')}
+  0x000001ab24233790: 0000 0048 | ba08 be1f | 39ab 0100 | 00ff 82f8 
+
+  0x000001ab242337a0: ;   {oop("null"{0x00000000ffe3a780})}
+  0x000001ab242337a0: 0000 0048 | bf80 a7e3 | ff00 0000 | 00e9 a500 | 0000 498b 
+
+  0x000001ab242337b4: ;   {metadata(method data for {method} {0x000000001a4af7c8} 'valueOf' '(Ljava/lang/Object;)Ljava/lang/String;' in 'java/lang/String')}
+  0x000001ab242337b4: d048 bf08 | be1f 39ab | 0100 008b | 5208 41ba | 0000 001a | 4903 d248 | 3b97 1801 | 0000 750d 
+  0x000001ab242337d4: 4883 8720 | 0100 0001 | e960 0000 | 0048 3b97 | 2801 0000 | 750d 4883 | 8730 0100 | 0001 e94a 
+  0x000001ab242337f4: 0000 0048 | 83bf 1801 | 0000 0075 | 1748 8997 | 1801 0000 | 48c7 8720 | 0100 0001 | 0000 00e9 
+  0x000001ab24233814: 2900 0000 | 4883 bf28 | 0100 0000 | 7517 4889 | 9728 0100 | 0048 c787 | 3001 0000 | 0100 0000 
+  0x000001ab24233834: e908 0000 | 0048 8387 | 1001 0000 | 0149 8bd0 
+
+  0x000001ab24233844: ;   {optimized virtual_call}
+  0x000001ab24233844: 6666 90e8 
+
+  0x000001ab24233848: ; ImmutableOopMap {[184]=Oop }
+                      ;*invokevirtual toString {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.String::valueOf@11 (line 4530)
+                      ; - java.awt.EventQueue::dispatchEventImpl@127 (line 737)
+  0x000001ab24233848: 94b5 2307 
+
+  0x000001ab2423384c: ;   {post_call_nop}
+  0x000001ab2423384c: 0f1f 8400 | c412 0008 | 488b f890 
+
+  0x000001ab24233858: ;   {other}
+  0x000001ab24233858: e984 0b00 | 0090 9090 | 9090 488b 
+
+  0x000001ab24233864: ;   {static_call}
+  0x000001ab24233864: d766 90e8 
+
+  0x000001ab24233868: ; ImmutableOopMap {[184]=Oop }
+                      ;*invokedynamic {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@130 (line 737)
+  0x000001ab24233868: 74bb 2307 
+
+  0x000001ab2423386c: ;   {post_call_nop}
+  0x000001ab2423386c: 0f1f 8400 | e412 0009 
+
+  0x000001ab24233874: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233874: 49b8 c037 | 9339 ab01 | 0000 4d8d | 80e0 0500 | 0048 85c0 | 750b 41f6 | 0001 7505 | f049 8308 
+  0x000001ab24233894: 0148 8bb4 | 24b8 0000 | 0048 3b06 
+
+  0x000001ab242338a0: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242338a0: 4c8b c649 | b9c0 3793 | 39ab 0100 
+
+  0x000001ab242338ac: ;   {metadata('sun/util/logging/PlatformLogger')}
+  0x000001ab242338ac: 0049 ba78 | be00 1b00 | 0000 004d | 8991 f805 | 0000 4983 | 8100 0600 
+
+  0x000001ab242338c4: ;   {metadata(method data for {method} {0x000001ab390ad748} 'fine' '(Ljava/lang/String;)V' in 'sun/util/logging/PlatformLogger')}
+  0x000001ab242338c4: 0001 49b8 | 78f8 8339 | ab01 0000 | 458b 8890 | 0000 0041 | 83c1 0245 | 8988 9000 | 0000 4181 
+  0x000001ab242338e4: e1fe ff1f | 0045 85c9 | 0f84 fe0a | 0000 8b56 | 0c48 3b02 
+
+  0x000001ab242338f8: ;   {metadata(method data for {method} {0x000001ab390ad748} 'fine' '(Ljava/lang/String;)V' in 'sun/util/logging/PlatformLogger')}
+  0x000001ab242338f8: 4c8b c249 | b978 f883 | 39ab 0100 | 0045 8b40 | 0841 ba00 | 0000 1a4d | 03c2 4d3b | 8110 0100 
+  0x000001ab24233918: 0075 0d49 | 8381 1801 | 0000 01e9 | 6000 0000 | 4d3b 8120 | 0100 0075 | 0d49 8381 | 2801 0000 
+  0x000001ab24233938: 01e9 4a00 | 0000 4983 | b910 0100 | 0000 7517 | 4d89 8110 | 0100 0049 | c781 1801 | 0000 0100 
+  0x000001ab24233958: 0000 e929 | 0000 0049 | 83b9 2001 | 0000 0075 | 174d 8981 | 2001 0000 | 49c7 8128 | 0100 0001 
+  0x000001ab24233978: 0000 00e9 | 0800 0000 | 4983 8108 | 0100 0001 
+
+  0x000001ab24233988: ;   {oop(a 'sun/util/logging/PlatformLogger$Level'{0x000000008c9376e0})}
+  0x000001ab24233988: 49b8 e076 | 938c 0000 | 0000 4c8b 
+
+  0x000001ab24233994: ;   {oop(nullptr)}
+  0x000001ab24233994: c848 bf00 | 0000 0000 | 0000 0066 | 0f1f 4400 | 0048 b8e0 | cdb9 3dab 
+
+  0x000001ab242339ac: ;   {virtual_call}
+  0x000001ab242339ac: 0100 00e8 
+
+  0x000001ab242339b0: ; ImmutableOopMap {}
+                      ;*invokeinterface log {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.util.logging.PlatformLogger::fine@12 (line 449)
+                      ; - java.awt.EventQueue::dispatchEventImpl@135 (line 737)
+  0x000001ab242339b0: 2cb7 2307 
+
+  0x000001ab242339b4: ;   {post_call_nop}
+  0x000001ab242339b4: 0f1f 8400 | 2c14 000a | 4881 c4d0 | 0000 005d 
+
+  0x000001ab242339c4: ;   {poll_return}
+  0x000001ab242339c4: 493b 6728 | 0f87 480a | 0000 c344 | 8b42 3449 | 3b00 498b 
+
+  0x000001ab242339d8: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab242339d8: d048 bec0 | 3793 39ab 
+
+  0x000001ab242339e0: ;   {metadata('java/awt/EventDispatchThread')}
+  0x000001ab242339e0: 0100 0049 | bab0 720a | 1b00 0000 | 004c 8996 | 0005 0000 | 4883 8608 | 0500 0001 
+
+  0x000001ab242339fc: ;   {metadata(method data for {method} {0x000001ab396a7060} 'stopDispatching' '()V' in 'java/awt/EventDispatchThread')}
+  0x000001ab242339fc: 48ba 1045 | 9339 ab01 | 0000 8bb2 | 9000 0000 | 83c6 0289 | b290 0000 | 0081 e6fe | ff1f 0085 
+  0x000001ab24233a1c: f60f 840e | 0a00 00ba | 0000 0000 | 4188 5078 | f083 4424 
+
+  0x000001ab24233a30: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233a30: c000 49b8 | c037 9339 | ab01 0000 | 41ff 8028 | 0500 0048 | 81c4 d000 
+
+  0x000001ab24233a48: ;   {poll_return}
+  0x000001ab24233a48: 0000 5d49 | 3b67 280f | 87fd 0900 | 00c3 4c8b | 8424 a800 | 0000 4d85 
+
+  0x000001ab24233a60: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233a60: c948 bfc0 | 3793 39ab | 0100 0075 | 0c80 8fd9 | 0300 0001 | e9d3 0000 | 0041 8b59 | 0841 ba00 
+  0x000001ab24233a80: 0000 1a49 | 03da 483b | 9fe8 0300 | 0075 0d48 | 8387 f003 | 0000 01e9 | 6000 0000 | 483b 9ff8 
+  0x000001ab24233aa0: 0300 0075 | 0d48 8387 | 0004 0000 | 01e9 4a00 | 0000 4883 | bfe8 0300 | 0000 7517 | 4889 9fe8 
+  0x000001ab24233ac0: 0300 0048 | c787 f003 | 0000 0100 | 0000 e929 | 0000 0048 | 83bf f803 | 0000 0075 | 1748 899f 
+  0x000001ab24233ae0: f803 0000 | 48c7 8700 | 0400 0001 | 0000 00e9 | 0800 0000 | 4883 87e0 | 0300 0001 | 0f1f 4000 
+  0x000001ab24233b00: ;   {other}
+  0x000001ab24233b00: e972 0900 | 0000 0000 | 0000 418b | 7908 41ba | 0000 001a | 4903 fa48 | 3bfb 0f84 | 2c00 0000 
+  0x000001ab24233b20: 8b73 1448 | 3b1c 370f | 841f 0000 | 0083 fe20 | 0f85 4b09 | 0000 5753 
+
+  0x000001ab24233b38: ;   {runtime_call C1 Runtime slow_subtype_check_blob}
+  0x000001ab24233b38: e823 ac30 | 075f 5b85 | db0f 843a | 0900 00e9 | 0000 0000 | 498b d166 | 0f1f 4400 | 0048 b808 
+  0x000001ab24233b58: ceb9 3dab 
+
+  0x000001ab24233b5c: ;   {virtual_call}
+  0x000001ab24233b5c: 0100 00e8 
+
+  0x000001ab24233b60: ; ImmutableOopMap {}
+                      ;*invokevirtual dispatchEvent {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@81 (line 730)
+  0x000001ab24233b60: 7cb5 2307 
+
+  0x000001ab24233b64: ;   {post_call_nop}
+  0x000001ab24233b64: 0f1f 8400 | dc15 000b 
+
+  0x000001ab24233b6c: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233b6c: 49b8 c037 | 9339 ab01 | 0000 41ff | 8040 0400 | 0048 81c4 | d000 0000 
+
+  0x000001ab24233b84: ;   {poll_return}
+  0x000001ab24233b84: 5d49 3b67 | 280f 87fb | 0800 00c3 | 4c8b 8424 | a800 0000 
+
+  0x000001ab24233b98: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233b98: 4d85 c948 | bfc0 3793 | 39ab 0100 | 0075 0c80 | 8f11 0300 | 0001 e9a8 | 0000 0041 | 8b59 0841 
+  0x000001ab24233bb8: ba00 0000 | 1a49 03da | 483b 9f20 | 0300 0075 | 0d48 8387 | 2803 0000 | 01e9 6000 | 0000 483b 
+  0x000001ab24233bd8: 9f30 0300 | 0075 0d48 | 8387 3803 | 0000 01e9 | 4a00 0000 | 4883 bf20 | 0300 0000 | 7517 4889 
+  0x000001ab24233bf8: 9f20 0300 | 0048 c787 | 2803 0000 | 0100 0000 | e929 0000 | 0048 83bf | 3003 0000 | 0075 1748 
+  0x000001ab24233c18: 899f 3003 | 0000 48c7 | 8738 0300 | 0001 0000 | 00e9 0800 | 0000 4883 | 8718 0300 
+
+  0x000001ab24233c34: ;   {metadata('java/awt/MenuComponent')}
+  0x000001ab24233c34: 0001 48bb | 503e 8e39 | ab01 0000 | 418b 7108 | 41ba 0000 | 001a 4903 | f248 3bde | 0f85 4a08 
+  0x000001ab24233c54: 0000 e900 | 0000 0049 | 8bd1 483b | 0248 8bf2 
+
+  0x000001ab24233c64: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233c64: 48bf c037 | 9339 ab01 | 0000 8b76 | 0841 ba00 | 0000 1a49 | 03f2 483b | b750 0300 | 0075 0d48 
+  0x000001ab24233c84: 8387 5803 | 0000 01e9 | 6000 0000 | 483b b760 | 0300 0075 | 0d48 8387 | 6803 0000 | 01e9 4a00 
+  0x000001ab24233ca4: 0000 4883 | bf50 0300 | 0000 7517 | 4889 b750 | 0300 0048 | c787 5803 | 0000 0100 | 0000 e929 
+  0x000001ab24233cc4: 0000 0048 | 83bf 6003 | 0000 0075 | 1748 89b7 | 6003 0000 | 48c7 8768 | 0300 0001 | 0000 00e9 
+  0x000001ab24233ce4: 0800 0000 | 4883 8748 | 0300 0001 | 0f1f 8000 
+
+  0x000001ab24233cf4: ;   {optimized virtual_call}
+  0x000001ab24233cf4: 0000 00e8 
+
+  0x000001ab24233cf8: ; ImmutableOopMap {}
+                      ;*invokevirtual dispatchEvent {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@63 (line 728)
+  0x000001ab24233cf8: e4b0 2307 
+
+  0x000001ab24233cfc: ;   {post_call_nop}
+  0x000001ab24233cfc: 0f1f 8400 | 7417 000c 
+
+  0x000001ab24233d04: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233d04: 49b8 c037 | 9339 ab01 | 0000 41ff | 8078 0300 | 0048 81c4 | d000 0000 
+
+  0x000001ab24233d1c: ;   {poll_return}
+  0x000001ab24233d1c: 5d49 3b67 | 280f 8787 | 0700 00c3 
+
+  0x000001ab24233d28: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233d28: 488b f248 | bfc0 3793 | 39ab 0100 | 0048 8387 | 2801 0000 | 0149 8bf0 | 4c8b c60f 
+
+  0x000001ab24233d44: ;   {optimized virtual_call}
+  0x000001ab24233d44: 1f40 00e8 
+
+  0x000001ab24233d48: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokevirtual setCurrentEventAndMostRecentTimeImpl {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@14 (line 722)
+  0x000001ab24233d48: 54c0 ffff 
+
+  0x000001ab24233d4c: ;   {post_call_nop}
+  0x000001ab24233d4c: 0f1f 8400 | c417 000d | 4c8b 8424 | a800 0000 
+
+  0x000001ab24233d5c: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233d5c: 4d85 c048 | bfc0 3793 | 39ab 0100 | 0075 0c80 | 8f51 0100 | 0001 e9c3 | 0000 0041 | 8b58 0841 
+  0x000001ab24233d7c: ba00 0000 | 1a49 03da | 483b 9f60 | 0100 0075 | 0d48 8387 | 6801 0000 | 01e9 6000 | 0000 483b 
+  0x000001ab24233d9c: 9f70 0100 | 0075 0d48 | 8387 7801 | 0000 01e9 | 4a00 0000 | 4883 bf60 | 0100 0000 | 7517 4889 
+  0x000001ab24233dbc: 9f60 0100 | 0048 c787 | 6801 0000 | 0100 0000 | e929 0000 | 0048 83bf | 7001 0000 | 0075 1748 
+  0x000001ab24233ddc: 899f 7001 | 0000 48c7 | 8778 0100 | 0001 0000 | 00e9 0800 | 0000 4883 | 8758 0100 
+
+  0x000001ab24233df8: ;   {metadata('java/awt/ActiveEvent')}
+  0x000001ab24233df8: 0001 48bb | 9017 6a39 | ab01 0000 | 418b 7808 | 41ba 0000 | 001a 4903 | fa48 3b5f | 200f 841f 
+  0x000001ab24233e18: 0000 0048 | 3bfb 0f84 | 1600 0000 
+
+  0x000001ab24233e24: ;   {runtime_call C1 Runtime slow_subtype_check_blob}
+  0x000001ab24233e24: 5753 e835 | a930 075f | 5f85 ff0f | 848f 0600 | 00e9 0000 | 0000 498b | d048 3b02 
+
+  0x000001ab24233e40: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233e40: 488b f248 | bfc0 3793 | 39ab 0100 | 008b 7608 | 41ba 0000 | 001a 4903 | f248 3bb7 | 9001 0000 
+  0x000001ab24233e60: 750d 4883 | 8798 0100 | 0001 e960 | 0000 0048 | 3bb7 a001 | 0000 750d | 4883 87a8 | 0100 0001 
+  0x000001ab24233e80: e94a 0000 | 0048 83bf | 9001 0000 | 0075 1748 | 89b7 9001 | 0000 48c7 | 8798 0100 | 0001 0000 
+  0x000001ab24233ea0: 00e9 2900 | 0000 4883 | bfa0 0100 | 0000 7517 | 4889 b7a0 | 0100 0048 | c787 a801 | 0000 0100 
+  0x000001ab24233ec0: 0000 e908 | 0000 0048 | 8387 8801 | 0000 0166 | 0f1f 4400 | 0048 b830 | ceb9 3dab 
+
+  0x000001ab24233edc: ;   {virtual_call}
+  0x000001ab24233edc: 0100 00e8 
+
+  0x000001ab24233ee0: ; ImmutableOopMap {}
+                      ;*invokeinterface dispatch {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@21 (line 723)
+  0x000001ab24233ee0: 4c3b 3b07 
+
+  0x000001ab24233ee4: ;   {post_call_nop}
+  0x000001ab24233ee4: 0f1f 8400 | 5c19 000e 
+
+  0x000001ab24233eec: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24233eec: 48ba c037 | 9339 ab01 | 0000 ff82 | b801 0000 | 4881 c4d0 | 0000 005d 
+
+  0x000001ab24233f04: ;   {poll_return}
+  0x000001ab24233f04: 493b 6728 | 0f87 c405 | 0000 c390 
+
+  0x000001ab24233f10: ;   {other}
+  0x000001ab24233f10: e9e2 0500 | 0000 0000 | 0000 80ba | 3001 0000 | 040f 85df | 0500 0049 | 8b87 c801 | 0000 488d 
+  0x000001ab24233f30: 7828 493b | bfd8 0100 | 000f 87c7 | 0500 0049 | 89bf c801 | 0000 48c7 | 0001 0000 | 0048 8bca 
+  0x000001ab24233f50: 41ba 0000 | 001a 492b | ca89 4808 | 4833 c989 | 480c 4833 | c948 8948 | 1048 8948 | 1848 8948 
+  0x000001ab24233f70: 2048 8bd0 
+
+  0x000001ab24233f74: ;   {metadata(method data for {method} {0x000000001a478568} 'lookup' '()Ljava/lang/invoke/MethodHandles$Lookup;' in 'java/lang/invoke/MethodHandles')}
+  0x000001ab24233f74: 48be 98d8 | 6b39 ab01 | 0000 4883 | 8608 0100 
+
+  0x000001ab24233f84: ;   {oop("no caller frame"{0x00000000ffe3a660})}
+  0x000001ab24233f84: 0001 49b8 | 60a6 e3ff | 0000 0000 | 488b d048 | 8984 24c0 | 0000 000f 
+
+  0x000001ab24233f9c: ;   {optimized virtual_call}
+  0x000001ab24233f9c: 1f40 00e8 
+
+  0x000001ab24233fa0: ; ImmutableOopMap {[168]=Oop [192]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.MethodHandles::lookup@14 (line 127)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24233fa0: 3cae 2307 
+
+  0x000001ab24233fa4: ;   {post_call_nop}
+  0x000001ab24233fa4: 0f1f 8400 | 1c1a 000f | 488b 8424 | c000 0000 | e9c6 0500 | 0049 8b87 | 8805 0000 | 4d33 d24d 
+  0x000001ab24233fc4: 8997 8805 | 0000 4d33 | d24d 8997 | 9005 0000 
+
+  0x000001ab24233fd4: ;   {oop(a 'java/lang/Class'{0x000000008c956b60} = 'sun/awt/AWTAccessor')}
+  0x000001ab24233fd4: 48be 606b | 958c 0000 | 0000 8bb6 | 8c00 0000 | 4c8b 8424 | a800 0000 
+
+  0x000001ab24233fec: ;   {metadata(method data for {method} {0x000001ab390fe280} 'dispatched' '()V' in 'java/awt/AWTEvent')}
+  0x000001ab24233fec: 4d85 c048 | b880 3f93 | 39ab 0100 | 0075 0c80 | 8831 0100 | 0001 e9a9 | 0000 0041 | 8b50 0841 
+  0x000001ab2423400c: ba00 0000 | 1a49 03d2 | 483b 9040 | 0100 0075 | 0d48 8380 | 4801 0000 | 01e9 6000 | 0000 483b 
+  0x000001ab2423402c: 9050 0100 | 0075 0d48 | 8380 5801 | 0000 01e9 | 4a00 0000 | 4883 b840 | 0100 0000 | 7517 4889 
+  0x000001ab2423404c: 9040 0100 | 0048 c780 | 4801 0000 | 0100 0000 | e929 0000 | 0048 83b8 | 5001 0000 | 0075 1748 
+  0x000001ab2423406c: 8990 5001 | 0000 48c7 | 8058 0100 | 0001 0000 | 00e9 0800 | 0000 4883 | 8038 0100 
+
+  0x000001ab24234088: ;   {metadata('java/awt/event/InputEvent')}
+  0x000001ab24234088: 0001 48ba | 88ee 0f39 | ab01 0000 | 418b 4008 | 41ba 0000 | 001a 4903 | c248 3b50 | 500f 8568 
+  0x000001ab242340a8: 0400 00e9 | 0000 0000 | 498b f848 | 85f6 0f84 | 2500 0000 
+
+  0x000001ab242340bc: ;   {metadata('java/awt/event/InputEvent$1')}
+  0x000001ab242340bc: 48b9 3809 | 011b 0000 | 0000 8b56 | 0841 ba00 | 0000 1a49 | 03d2 483b | 4a38 0f85 | 4004 0000 
+  0x000001ab242340dc: e900 0000 | 0048 8bde 
+
+  0x000001ab242340e4: ; implicit exception: dispatches to 0x000001ab24234521
+                      ;   {metadata(method data for {method} {0x000001ab390fe280} 'dispatched' '()V' in 'java/awt/AWTEvent')}
+  0x000001ab242340e4: 483b 0648 | bb80 3f93 | 39ab 0100 
+
+  0x000001ab242340f0: ;   {metadata('java/awt/event/InputEvent$1')}
+  0x000001ab242340f0: 0049 ba38 | 0901 1b00 | 0000 004c | 8993 7001 | 0000 4883 | 8378 0100 
+
+  0x000001ab24234108: ;   {metadata(method data for {method} {0x000001ab39101988} 'setCanAccessSystemClipboard' '(Ljava/awt/event/InputEvent;Z)V' in 'java/awt/event/InputEvent$1')}
+  0x000001ab24234108: 0001 48be | 9842 9339 | ab01 0000 | 8b9e 9000 | 0000 83c3 | 0289 9e90 | 0000 0081 | e3fe ff1f 
+  0x000001ab24234128: 0085 db0f | 84f5 0300 | 00c6 4728 
+
+  0x000001ab24234134: ;   {metadata(method data for {method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24234134: 0048 bec0 | 3793 39ab | 0100 00ff | 86b0 0200 | 0048 81c4 | d000 0000 
+
+  0x000001ab2423414c: ;   {poll_return}
+  0x000001ab2423414c: 5d49 3b67 | 280f 87f5 | 0300 00c3 
+
+  0x000001ab24234158: ;   {metadata({method} {0x000001ab39170638} 'dispatchEventImpl' '(Ljava/awt/AWTEvent;Ljava/lang/Object;)V' in 'java/awt/EventQueue')}
+  0x000001ab24234158: 49ba 3006 | 1739 ab01 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001ab2423416c: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab2423416c: ffff ffe8 
+
+  0x000001ab24234170: ; ImmutableOopMap {rdx=Oop r8=Oop r9=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.EventQueue::dispatchEventImpl@-1 (line 719)
+  0x000001ab24234170: eccf 3007 | e975 e5ff 
+
+  0x000001ab24234178: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234178: ffe8 e27b 
+
+  0x000001ab2423417c: ; ImmutableOopMap {rdx=Oop r8=Oop r9=Oop [168]=Oop }
+                      ;*putfield isPosted {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.EventQueue::dispatchEventImpl@2 (line 719)
+  0x000001ab2423417c: 3007 4c89 
+
+  0x000001ab24234180: ;   {runtime_call C1 Runtime throw_class_cast_exception_blob}
+  0x000001ab24234180: 0c24 e8d9 
+
+  0x000001ab24234184: ; ImmutableOopMap {r8=Oop [168]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@37 (line 725)
+                      ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234184: 9f30 07e8 
+
+  0x000001ab24234188: ; ImmutableOopMap {r8=Oop rdx=Oop [168]=Oop }
+                      ;*invokevirtual dispatchEvent {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@41 (line 725)
+  0x000001ab24234188: d47b 3007 
+
+  0x000001ab2423418c: ;   {metadata({method} {0x000001ab3904e780} 'dispatchEvent' '(Ljava/awt/AWTEvent;)V' in 'java/awt/Component')}
+  0x000001ab2423418c: 49ba 78e7 | 0439 ab01 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001ab242341a0: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab242341a0: ffff ffe8 
+
+  0x000001ab242341a4: ; ImmutableOopMap {r8=Oop rdx=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.Component::dispatchEvent@-1 (line 4790)
+                      ; - java.awt.EventQueue::dispatchEventImpl@41 (line 725)
+  0x000001ab242341a4: b8cf 3007 | e9d0 e8ff 
+
+  0x000001ab242341ac: ;   {metadata({method} {0x000001ab390fe280} 'dispatched' '()V' in 'java/awt/AWTEvent')}
+  0x000001ab242341ac: ff49 ba78 | e20f 39ab | 0100 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001ab242341c4: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab242341c4: e897 cf30 
+
+  0x000001ab242341c8: ; ImmutableOopMap {[168]=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.AWTEvent::dispatched@-1 (line 570)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab242341c8: 07e9 1aea 
+
+  0x000001ab242341cc: ;   {metadata({method} {0x000001ab390daad0} 'getInputEventAccessor' '()Lsun/awt/AWTAccessor$InputEventAccessor;' in 'sun/awt/AWTAccessor')}
+  0x000001ab242341cc: ffff 49ba | c8aa 0d39 | ab01 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001ab242341e4: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab242341e4: ffe8 76cf 
+
+  0x000001ab242341e8: ; ImmutableOopMap {r8=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@-1 (line 961)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab242341e8: 3007 e932 
+
+  0x000001ab242341ec: ;   {metadata({method} {0x000001ab390dd290} 'ensureClassInitialized' '(Ljava/lang/Class;)V' in 'sun/awt/AWTAccessor')}
+  0x000001ab242341ec: ebff ff49 | ba88 d20d | 39ab 0100 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x000001ab24234204: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab24234204: ffff e855 
+
+  0x000001ab24234208: ; ImmutableOopMap {[168]=Oop }
+                      ;*synchronization entry
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@-1 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234208: cf30 07e9 | 85eb ffff 
+
+  0x000001ab24234210: ;   {metadata({method} {0x000000001a478568} 'lookup' '()Ljava/lang/invoke/MethodHandles$Lookup;' in 'java/lang/invoke/MethodHandles')}
+  0x000001ab24234210: 49ba 6085 | 471a 0000 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001ab24234224: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab24234224: ffff ffe8 
+
+  0x000001ab24234228: ; ImmutableOopMap {[168]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.invoke.MethodHandles::lookup@-1 (line 125)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234228: 34cf 3007 | e99d ebff | ff48 8bd2 
+
+  0x000001ab24234234: ;   {runtime_call C1 Runtime fast_new_instance_blob}
+  0x000001ab24234234: e827 8430 
+
+  0x000001ab24234238: ; ImmutableOopMap {r8=Oop [168]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.MethodHandles::lookup@18 (line 129)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234238: 07e9 34ec 
+
+  0x000001ab2423423c: ;   {metadata({method} {0x000000001a47c818} '<init>' '(Ljava/lang/Class;)V' in 'java/lang/invoke/MethodHandles$Lookup')}
+  0x000001ab2423423c: ffff 49ba | 10c8 471a | 0000 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001ab24234254: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab24234254: ffe8 06cf 
+
+  0x000001ab24234258: ; ImmutableOopMap {r8=Oop rax=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.invoke.MethodHandles$Lookup::<init>@-1 (line 1533)
+                      ; - java.lang.invoke.MethodHandles::lookup@23 (line 129)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234258: 3007 e951 
+
+  0x000001ab2423425c: ;   {metadata(nullptr)}
+  0x000001ab2423425c: ecff ff48 | b800 0000 | 0000 0000 | 00b8 000f 
+
+  0x000001ab2423426c: ;   {runtime_call C1 Runtime load_klass_patching_blob}
+  0x000001ab2423426c: 050a e86d 
+
+  0x000001ab24234270: ; ImmutableOopMap {rdx=Oop r9=Oop [168]=Oop }
+                      ;*instanceof {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.EventQueue::dispatchEventImpl@70 (line 729)
+  0x000001ab24234270: be30 07e9 | d8ee ffff 
+
+  0x000001ab24234278: ;   {metadata({method} {0x000001ab3916fc70} 'noEvents' '()Z' in 'java/awt/EventQueue')}
+  0x000001ab24234278: 49ba 68fc | 1639 ab01 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001ab2423428c: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab2423428c: ffff ffe8 
+
+  0x000001ab24234290: ; ImmutableOopMap {rdx=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.EventQueue::noEvents@-1 (line 520)
+                      ; - java.awt.EventQueue::dispatchEventImpl@95 (line 732)
+  0x000001ab24234290: ccce 3007 | e96a f0ff 
+
+  0x000001ab24234298: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234298: ffe8 c27a 
+
+  0x000001ab2423429c: ; ImmutableOopMap {rdx=Oop rdi=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::noEvents@12 (line 521)
+                      ; - java.awt.EventQueue::dispatchEventImpl@95 (line 732)
+                      ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab2423429c: 3007 e8bd 
+
+  0x000001ab242342a0: ; ImmutableOopMap {rdx=Oop rdi=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::noEvents@12 (line 521)
+                      ; - java.awt.EventQueue::dispatchEventImpl@95 (line 732)
+  0x000001ab242342a0: 7a30 0748 | 8934 2448 | 897c 2408 
+
+  0x000001ab242342ac: ;   {runtime_call C1 Runtime throw_range_check_failed_blob}
+  0x000001ab242342ac: e8af 7130 
+
+  0x000001ab242342b0: ; ImmutableOopMap {rdx=Oop rdi=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::noEvents@12 (line 521)
+                      ; - java.awt.EventQueue::dispatchEventImpl@95 (line 732)
+                      ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab242342b0: 07e8 aa7a 
+
+  0x000001ab242342b4: ; ImmutableOopMap {rdx=Oop }
+                      ;*getfield head {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.EventQueue::noEvents@13 (line 521)
+                      ; - java.awt.EventQueue::dispatchEventImpl@95 (line 732)
+                      ;   {metadata({method} {0x000001ab3916fc70} 'noEvents' '()Z' in 'java/awt/EventQueue')}
+  0x000001ab242342b4: 3007 49ba | 68fc 1639 | ab01 0000 | 4c89 5424 | 0848 c704 | 2418 0000 
+
+  0x000001ab242342cc: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab242342cc: 00e8 8ece 
+
+  0x000001ab242342d0: ; ImmutableOopMap {rdx=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.EventQueue::noEvents@24 (line 520)
+                      ; - java.awt.EventQueue::dispatchEventImpl@95 (line 732)
+  0x000001ab242342d0: 3007 e9a3 
+
+  0x000001ab242342d4: ;   {metadata({method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab242342d4: f0ff ff49 | ba38 ea16 | 39ab 0100 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x000001ab242342ec: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab242342ec: ffff e86d 
+
+  0x000001ab242342f0: ; ImmutableOopMap {[168]=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.EventQueue::getEventLog@-1 (line 180)
+                      ; - java.awt.EventQueue::dispatchEventImpl@111 (line 736)
+  0x000001ab242342f0: ce30 07e9 | 40f1 ffff | 418b 9080 | 0000 0048 | 83fa 000f | 84aa f1ff | ff48 8914 
+
+  0x000001ab2423430c: ;   {runtime_call g1_pre_barrier_slow}
+  0x000001ab2423430c: 24e8 4ed4 | 3007 e99c | f1ff ff48 | 83f8 000f | 84b6 f1ff | ff4c 8904 
+
+  0x000001ab24234324: ;   {runtime_call g1_post_barrier_slow}
+  0x000001ab24234324: 24e8 36d7 | 3007 e9a8 
+
+  0x000001ab2423432c: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab2423432c: f1ff ffe8 
+
+  0x000001ab24234330: ; ImmutableOopMap {r8=Oop [168]=Oop }
+                      ;*invokevirtual isLoggable {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@117 (line 736)
+  0x000001ab24234330: 2c7a 3007 
+
+  0x000001ab24234334: ;   {metadata({method} {0x000001ab390acaf0} 'isLoggable' '(Lsun/util/logging/PlatformLogger$Level;)Z' in 'sun/util/logging/PlatformLogger')}
+  0x000001ab24234334: 49ba e8ca | 0a39 ab01 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001ab24234348: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab24234348: ffff ffe8 
+
+  0x000001ab2423434c: ; ImmutableOopMap {r8=Oop [168]=Oop }
+                      ;*synchronization entry
+                      ; - sun.util.logging.PlatformLogger::isLoggable@-1 (line 336)
+                      ; - java.awt.EventQueue::dispatchEventImpl@117 (line 736)
+  0x000001ab2423434c: 10ce 3007 | e9e3 f1ff 
+
+  0x000001ab24234354: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234354: ffe8 067a 
+
+  0x000001ab24234358: ; ImmutableOopMap {rdx=Oop [168]=Oop }
+                      ;*invokeinterface isLoggable {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.util.logging.PlatformLogger::isLoggable@17 (line 340)
+                      ; - java.awt.EventQueue::dispatchEventImpl@117 (line 736)
+                      ;   {metadata({method} {0x000001ab3916ea40} 'getEventLog' '()Lsun/util/logging/PlatformLogger;' in 'java/awt/EventQueue')}
+  0x000001ab24234358: 3007 49ba | 38ea 1639 | ab01 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001ab24234370: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab24234370: ffe8 eacd 
+
+  0x000001ab24234374: ; ImmutableOopMap {[168]=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.EventQueue::getEventLog@-1 (line 180)
+                      ; - java.awt.EventQueue::dispatchEventImpl@123 (line 737)
+  0x000001ab24234374: 3007 e9ef | f2ff ff8b | b280 0000 | 0048 83fe | 000f 8460 | f3ff ff48 
+
+  0x000001ab2423438c: ;   {runtime_call g1_pre_barrier_slow}
+  0x000001ab2423438c: 8934 24e8 | ccd3 3007 | e952 f3ff | ff48 83f8 | 000f 846c | f3ff ff48 
+
+  0x000001ab242343a4: ;   {runtime_call g1_post_barrier_slow}
+  0x000001ab242343a4: 8914 24e8 | b4d6 3007 | e95e f3ff 
+
+  0x000001ab242343b0: ;   {metadata({method} {0x000000001a4af7c8} 'valueOf' '(Ljava/lang/Object;)Ljava/lang/String;' in 'java/lang/String')}
+  0x000001ab242343b0: ff49 bac0 | f74a 1a00 | 0000 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001ab242343c8: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab242343c8: e893 cd30 
+
+  0x000001ab242343cc: ; ImmutableOopMap {rsi=Oop r8=Oop [168]=Oop [184]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.String::valueOf@-1 (line 4530)
+                      ; - java.awt.EventQueue::dispatchEventImpl@127 (line 737)
+  0x000001ab242343cc: 07e9 96f3 | ffff 49b8 | 0000 0000 | 0000 0000 | b800 0f05 
+
+  0x000001ab242343e0: ;   {runtime_call C1 Runtime load_appendix_patching_blob}
+  0x000001ab242343e0: 0ae8 fac5 
+
+  0x000001ab242343e4: ; ImmutableOopMap {rdi=Oop [184]=Oop }
+                      ;*invokedynamic {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.EventQueue::dispatchEventImpl@130 (line 737)
+  0x000001ab242343e4: 3007 e96d 
+
+  0x000001ab242343e8: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab242343e8: f4ff ffe8 
+
+  0x000001ab242343ec: ; ImmutableOopMap {rax=Oop rsi=Oop [184]=Oop }
+                      ;*invokevirtual fine {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@135 (line 737)
+  0x000001ab242343ec: 7079 3007 
+
+  0x000001ab242343f0: ;   {metadata({method} {0x000001ab390ad748} 'fine' '(Ljava/lang/String;)V' in 'sun/util/logging/PlatformLogger')}
+  0x000001ab242343f0: 49ba 40d7 | 0a39 ab01 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001ab24234404: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab24234404: ffff ffe8 
+
+  0x000001ab24234408: ; ImmutableOopMap {rax=Oop rsi=Oop [184]=Oop }
+                      ;*synchronization entry
+                      ; - sun.util.logging.PlatformLogger::fine@-1 (line 449)
+                      ; - java.awt.EventQueue::dispatchEventImpl@135 (line 737)
+  0x000001ab24234408: 54cd 3007 | e9e1 f4ff 
+
+  0x000001ab24234410: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234410: ffe8 4a79 
+
+  0x000001ab24234414: ; ImmutableOopMap {rax=Oop rdx=Oop }
+                      ;*invokeinterface log {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.util.logging.PlatformLogger::fine@12 (line 449)
+                      ; - java.awt.EventQueue::dispatchEventImpl@135 (line 737)
+                      ;   {internal_word}
+  0x000001ab24234414: 3007 49ba | c439 2324 | ab01 0000 | 4d89 97e0 
+
+  0x000001ab24234424: ;   {runtime_call SafepointBlob}
+  0x000001ab24234424: 0400 00e9 | 34cb 2307 
+
+  0x000001ab2423442c: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab2423442c: e82f 7930 
+
+  0x000001ab24234430: ; ImmutableOopMap {r8=Oop }
+                      ;*invokevirtual stopDispatching {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@105 (line 733)
+                      ;   {metadata({method} {0x000001ab396a7060} 'stopDispatching' '()V' in 'java/awt/EventDispatchThread')}
+  0x000001ab24234430: 0749 ba58 | 706a 39ab | 0100 004c | 8954 2408 | 48c7 0424 | ffff ffff 
+
+  0x000001ab24234448: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab24234448: e813 cd30 
+
+  0x000001ab2423444c: ; ImmutableOopMap {r8=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.EventDispatchThread::stopDispatching@-1 (line 85)
+                      ; - java.awt.EventQueue::dispatchEventImpl@105 (line 733)
+  0x000001ab2423444c: 07e9 d1f5 
+
+  0x000001ab24234450: ;   {internal_word}
+  0x000001ab24234450: ffff 49ba | 4b3a 2324 | ab01 0000 | 4d89 97e0 
+
+  0x000001ab24234460: ;   {runtime_call SafepointBlob}
+  0x000001ab24234460: 0400 00e9 | f8ca 2307 
+
+  0x000001ab24234468: ;   {metadata(nullptr)}
+  0x000001ab24234468: 48bb 0000 | 0000 0000 | 0000 b800 
+
+  0x000001ab24234474: ;   {runtime_call C1 Runtime load_klass_patching_blob}
+  0x000001ab24234474: 0f05 0ae8 
+
+  0x000001ab24234478: ; ImmutableOopMap {r9=Oop r8=Oop [168]=Oop }
+                      ;*checkcast {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.EventQueue::dispatchEventImpl@77 (line 730)
+  0x000001ab24234478: 64bc 3007 | e97f f6ff | ff4c 890c 
+
+  0x000001ab24234484: ;   {runtime_call C1 Runtime throw_class_cast_exception_blob}
+  0x000001ab24234484: 24e8 d69c 
+
+  0x000001ab24234488: ; ImmutableOopMap {r9=Oop r8=Oop [168]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@77 (line 730)
+                      ;   {internal_word}
+  0x000001ab24234488: 3007 49ba | 853b 2324 | ab01 0000 | 4d89 97e0 
+
+  0x000001ab24234498: ;   {runtime_call SafepointBlob}
+  0x000001ab24234498: 0400 00e9 | c0ca 2307 | 4c89 0c24 
+
+  0x000001ab242344a4: ;   {runtime_call C1 Runtime throw_class_cast_exception_blob}
+  0x000001ab242344a4: e8b7 9c30 
+
+  0x000001ab242344a8: ; ImmutableOopMap {r8=Oop [168]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@59 (line 728)
+                      ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab242344a8: 07e8 b278 
+
+  0x000001ab242344ac: ; ImmutableOopMap {r8=Oop rdx=Oop [168]=Oop }
+                      ;*invokevirtual dispatchEvent {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@63 (line 728)
+                      ;   {internal_word}
+  0x000001ab242344ac: 3007 49ba | 1d3d 2324 | ab01 0000 | 4d89 97e0 
+
+  0x000001ab242344bc: ;   {runtime_call SafepointBlob}
+  0x000001ab242344bc: 0400 00e9 | 9cca 2307 | 4c89 0424 
+
+  0x000001ab242344c8: ;   {runtime_call C1 Runtime throw_class_cast_exception_blob}
+  0x000001ab242344c8: e893 9c30 
+
+  0x000001ab242344cc: ; ImmutableOopMap {}
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@18 (line 723)
+                      ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab242344cc: 07e8 8e78 
+
+  0x000001ab242344d0: ; ImmutableOopMap {rdx=Oop }
+                      ;*invokeinterface dispatch {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.EventQueue::dispatchEventImpl@21 (line 723)
+                      ;   {internal_word}
+  0x000001ab242344d0: 3007 49ba | 043f 2324 | ab01 0000 | 4d89 97e0 
+
+  0x000001ab242344e0: ;   {runtime_call SafepointBlob}
+  0x000001ab242344e0: 0400 00e9 | 78ca 2307 
+
+  0x000001ab242344e8: ;   {metadata(nullptr)}
+  0x000001ab242344e8: 48ba 0000 | 0000 0000 | 0000 b800 
+
+  0x000001ab242344f4: ;   {runtime_call C1 Runtime load_klass_patching_blob}
+  0x000001ab242344f4: 0f05 0ae8 
+
+  0x000001ab242344f8: ; ImmutableOopMap {[168]=Oop }
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.MethodHandles::lookup@8 (line 127)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab242344f8: e4bb 3007 | e90f faff 
+
+  0x000001ab24234500: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234500: ffe8 5a78 
+
+  0x000001ab24234504: ; ImmutableOopMap {[168]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.MethodHandles::lookup@8 (line 127)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234504: 3007 488b 
+
+  0x000001ab24234508: ;   {runtime_call C1 Runtime fast_new_instance_init_check_blob}
+  0x000001ab24234508: d2e8 5284 
+
+  0x000001ab2423450c: ; ImmutableOopMap {[168]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.MethodHandles::lookup@8 (line 127)
+                      ; - sun.awt.AWTAccessor::ensureClassInitialized@0 (line 1464)
+                      ; - sun.awt.AWTAccessor::getInputEventAccessor@10 (line 963)
+                      ; - java.awt.AWTEvent::dispatched@7 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab2423450c: 3007 e95e | faff ff4c 
+
+  0x000001ab24234514: ;   {runtime_call C1 Runtime throw_class_cast_exception_blob}
+  0x000001ab24234514: 8904 24e8 
+
+  0x000001ab24234518: ; ImmutableOopMap {rsi=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.AWTEvent::dispatched@11 (line 571)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234518: 449c 3007 
+
+  0x000001ab2423451c: ;   {runtime_call C1 Runtime throw_incompatible_class_change_error_blob}
+  0x000001ab2423451c: e83f 9f30 
+
+  0x000001ab24234520: ; ImmutableOopMap {rsi=Oop rdi=Oop }
+                      ;*invokeinterface setCanAccessSystemClipboard {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.AWTEvent::dispatched@15 (line 572)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+                      ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234520: 07e8 3a78 
+
+  0x000001ab24234524: ; ImmutableOopMap {rsi=Oop rdi=Oop }
+                      ;*invokeinterface setCanAccessSystemClipboard {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.awt.AWTEvent::dispatched@15 (line 572)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+                      ;   {metadata({method} {0x000001ab39101988} 'setCanAccessSystemClipboard' '(Ljava/awt/event/InputEvent;Z)V' in 'java/awt/event/InputEvent$1')}
+  0x000001ab24234524: 3007 49ba | 8019 1039 | ab01 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001ab2423453c: ;   {runtime_call C1 Runtime counter_overflow_blob}
+  0x000001ab2423453c: ffe8 1ecc 
+
+  0x000001ab24234540: ; ImmutableOopMap {rdi=Oop }
+                      ;*synchronization entry
+                      ; - java.awt.event.InputEvent$1::setCanAccessSystemClipboard@-1 (line 338)
+                      ; - java.awt.AWTEvent::dispatched@15 (line 572)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234540: 3007 e9ea 
+
+  0x000001ab24234544: ;   {runtime_call C1 Runtime throw_null_pointer_exception_blob}
+  0x000001ab24234544: fbff ffe8 
+
+  0x000001ab24234548: ; ImmutableOopMap {}
+                      ;*putfield canAccessSystemClipboard {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.awt.event.InputEvent$1::setCanAccessSystemClipboard@2 (line 338)
+                      ; - java.awt.AWTEvent::dispatched@15 (line 572)
+                      ; - java.awt.EventQueue::dispatchEventImpl@45 (line 726)
+  0x000001ab24234548: 1478 3007 
+
+  0x000001ab2423454c: ;   {internal_word}
+  0x000001ab2423454c: 49ba 4d41 | 2324 ab01 | 0000 4d89 | 97e0 0400 
+
+  0x000001ab2423455c: ;   {runtime_call SafepointBlob}
+  0x000001ab2423455c: 00e9 fec9 | 2307 498b | 8788 0500 | 0049 c787 | 8805 0000 | 0000 0000 | 49c7 8790 | 0500 0000 
+  0x000001ab2423457c: 0000 0048 | 81c4 d000 
+
+  0x000001ab24234584: ;   {runtime_call C1 Runtime unwind_exception_blob}
+  0x000001ab24234584: 0000 5de9 | d468 3007 | f4f4 f4f4 
+[Stub Code]
+  0x000001ab24234590: ;   {other}
+  0x000001ab24234590: 0f1f 4400 
+
+  0x000001ab24234594: ;   {static_stub}
+  0x000001ab24234594: 0048 bb00 | 0000 0000 
+
+  0x000001ab2423459c: ;   {runtime_call nmethod}
+  0x000001ab2423459c: 0000 00e9 | fbff ffff 
+
+  0x000001ab242345a4: ;   {static_stub}
+  0x000001ab242345a4: 9048 bb00 | 0000 0000 
+
+  0x000001ab242345ac: ;   {runtime_call nmethod}
+  0x000001ab242345ac: 0000 00e9 | fbff ffff 
+
+  0x000001ab242345b4: ;   {static_stub}
+  0x000001ab242345b4: 9048 bb00 | 0000 0000 
+
+  0x000001ab242345bc: ;   {runtime_call nmethod}
+  0x000001ab242345bc: 0000 00e9 | fbff ffff 
+
+  0x000001ab242345c4: ;   {static_stub}
+  0x000001ab242345c4: 9048 bb00 | 0000 0000 
+
+  0x000001ab242345cc: ;   {runtime_call nmethod}
+  0x000001ab242345cc: 0000 00e9 | fbff ffff 
+
+  0x000001ab242345d4: ;   {static_stub}
+  0x000001ab242345d4: 9048 bb00 | 0000 0000 
+
+  0x000001ab242345dc: ;   {runtime_call nmethod}
+  0x000001ab242345dc: 0000 00e9 | fbff ffff 
+
+  0x000001ab242345e4: ;   {static_stub}
+  0x000001ab242345e4: 9048 bb00 | 0000 0000 
+
+  0x000001ab242345ec: ;   {runtime_call nmethod}
+  0x000001ab242345ec: 0000 00e9 | fbff ffff 
+
+  0x000001ab242345f4: ;   {static_stub}
+  0x000001ab242345f4: 9048 bb00 | 0000 0000 
+
+  0x000001ab242345fc: ;   {runtime_call nmethod}
+  0x000001ab242345fc: 0000 00e9 | fbff ffff 
+
+  0x000001ab24234604: ;   {static_stub}
+  0x000001ab24234604: 9048 bb00 | 0000 0000 
+
+  0x000001ab2423460c: ;   {runtime_call nmethod}
+  0x000001ab2423460c: 0000 00e9 | fbff ffff 
+
+  0x000001ab24234614: ;   {static_stub}
+  0x000001ab24234614: 9048 bb00 | 0000 0000 
+
+  0x000001ab2423461c: ;   {runtime_call nmethod}
+  0x000001ab2423461c: 0000 00e9 | fbff ffff 
+
+  0x000001ab24234624: ;   {static_stub}
+  0x000001ab24234624: 48bb 0000 | 0000 0000 
+
+  0x000001ab2423462c: ;   {runtime_call nmethod}
+  0x000001ab2423462c: 0000 e9fb 
+
+  0x000001ab24234630: ;   {static_stub}
+  0x000001ab24234630: ffff ff48 | bb00 0000 | 0000 0000 
+
+  0x000001ab2423463c: ;   {runtime_call nmethod}
+  0x000001ab2423463c: 00e9 fbff 
+
+  0x000001ab24234640: ;   {static_stub}
+  0x000001ab24234640: ffff 48bb | 0000 0000 | 0000 0000 
+
+  0x000001ab2423464c: ;   {runtime_call nmethod}
+  0x000001ab2423464c: e9fb ffff 
+
+  0x000001ab24234650: ;   {static_stub}
+  0x000001ab24234650: ff48 bb00 | 0000 0000 
+
+  0x000001ab24234658: ;   {runtime_call nmethod}
+  0x000001ab24234658: 0000 00e9 | fbff ffff 
+
+  0x000001ab24234660: ;   {static_stub}
+  0x000001ab24234660: 48bb 0000 | 0000 0000 
+
+  0x000001ab24234668: ;   {runtime_call nmethod}
+  0x000001ab24234668: 0000 e9fb 
+
+  0x000001ab2423466c: ;   {runtime_call C1 Runtime handle_exception_from_callee_blob}
+  0x000001ab2423466c: ffff ffe8 | ec94 3007 
+
+  0x000001ab24234674: ;   {external_word}
+  0x000001ab24234674: 48b9 4808 | 5a35 f87f | 0000 4883 
+
+  0x000001ab24234680: ;   {runtime_call}
+  0x000001ab24234680: e4f0 48b8 | 008d 1d35 | f87f 0000 
+
+  0x000001ab2423468c: ;   {section_word}
+  0x000001ab2423468c: ffd0 f449 | ba8f 4623 | 24ab 0100 
+
+  0x000001ab24234698: ;   {runtime_call DeoptimizationBlob}
+  0x000001ab24234698: 0041 52e9 | c0cb 2307 
+[/MachCode]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x000001ab3db82330, length=16, elements={
+0x000001ab383bb820, 0x000001ab383bc130, 0x000001ab383bcb90, 0x000001ab383bf2d0,
+0x000001ab383c5180, 0x000001ab383c5940, 0x000001ab383cafb0, 0x000001ab383cc330,
+0x000001ab3d09b580, 0x000001ab3d0a1f60, 0x000001ab3d58ef80, 0x000001ab3d58f740,
+0x000001ab3d844a30, 0x000001ab3dd2bbc0, 0x000001ab192a08f0, 0x000001ab3db17000
+}
+
+Java Threads: ( => current thread )
+  0x000001ab383bb820 JavaThread "Reference Handler"          daemon [_thread_blocked, id=8392, stack(0x0000007795500000,0x0000007795600000) (1024K)]
+  0x000001ab383bc130 JavaThread "Finalizer"                  daemon [_thread_blocked, id=5404, stack(0x0000007795600000,0x0000007795700000) (1024K)]
+  0x000001ab383bcb90 JavaThread "Signal Dispatcher"          daemon [_thread_blocked, id=17012, stack(0x0000007795700000,0x0000007795800000) (1024K)]
+  0x000001ab383bf2d0 JavaThread "Attach Listener"            daemon [_thread_blocked, id=19988, stack(0x0000007795800000,0x0000007795900000) (1024K)]
+  0x000001ab383c5180 JavaThread "Service Thread"             daemon [_thread_blocked, id=12892, stack(0x0000007795900000,0x0000007795a00000) (1024K)]
+  0x000001ab383c5940 JavaThread "Monitor Deflation Thread"   daemon [_thread_blocked, id=10828, stack(0x0000007795a00000,0x0000007795b00000) (1024K)]
+  0x000001ab383cafb0 JavaThread "C2 CompilerThread0"         daemon [_thread_blocked, id=25120, stack(0x0000007795b00000,0x0000007795c00000) (1024K)]
+  0x000001ab383cc330 JavaThread "C1 CompilerThread0"         daemon [_thread_blocked, id=7816, stack(0x0000007795c00000,0x0000007795d00000) (1024K)]
+  0x000001ab3d09b580 JavaThread "Notification Thread"        daemon [_thread_blocked, id=1508, stack(0x0000007795d00000,0x0000007795e00000) (1024K)]
+  0x000001ab3d0a1f60 JavaThread "Common-Cleaner"             daemon [_thread_blocked, id=20660, stack(0x0000007795e00000,0x0000007795f00000) (1024K)]
+  0x000001ab3d58ef80 JavaThread "Java2D Disposer"            daemon [_thread_blocked, id=13008, stack(0x0000007796100000,0x0000007796200000) (1024K)]
+  0x000001ab3d58f740 JavaThread "AWT-Shutdown"                      [_thread_blocked, id=26072, stack(0x0000007796200000,0x0000007796300000) (1024K)]
+  0x000001ab3d844a30 JavaThread "AWT-Windows"                daemon [_thread_in_native, id=25904, stack(0x0000007796300000,0x0000007796400000) (1024K)]
+=>0x000001ab3dd2bbc0 JavaThread "AWT-EventQueue-0"                  [_thread_in_native, id=25864, stack(0x0000007796400000,0x0000007796500000) (1024K)]
+  0x000001ab192a08f0 JavaThread "DestroyJavaVM"                     [_thread_blocked, id=16744, stack(0x0000007794d00000,0x0000007794e00000) (1024K)]
+  0x000001ab3db17000 JavaThread "TimerQueue"                 daemon [_thread_blocked, id=25960, stack(0x0000007796b00000,0x0000007796c00000) (1024K)]
+Total: 16
+
+Other Threads:
+  0x000001ab383b0770 VMThread "VM Thread"                           [id=3452, stack(0x0000007795400000,0x0000007795500000) (1024K)]
+  0x000001ab3826eeb0 WatcherThread "VM Periodic Task Thread"        [id=24780, stack(0x0000007795300000,0x0000007795400000) (1024K)]
+  0x000001ab1b7d6010 WorkerThread "GC Thread#0"                     [id=1536, stack(0x0000007794e00000,0x0000007794f00000) (1024K)]
+  0x000001ab1b7f0050 ConcurrentGCThread "G1 Main Marker"            [id=4492, stack(0x0000007794f00000,0x0000007795000000) (1024K)]
+  0x000001ab1b7f09f0 WorkerThread "G1 Conc#0"                       [id=26476, stack(0x0000007795000000,0x0000007795100000) (1024K)]
+  0x000001ab382621d0 ConcurrentGCThread "G1 Refine#0"               [id=2408, stack(0x0000007795100000,0x0000007795200000) (1024K)]
+  0x000001ab38262a90 ConcurrentGCThread "G1 Service"                [id=23480, stack(0x0000007795200000,0x0000007795300000) (1024K)]
+Total: 7
+
+Threads with active compile tasks:
+Total: 0
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x0000000084e00000, size: 1970 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x000000001a000000-0x000000001add0000-0x000000001add0000), size 14483456, SharedBaseAddress: 0x000000001a000000, ArchiveRelocationMode: 1.
+Compressed class space mapped at: 0x000000001b000000-0x000000005b000000, reserved size: 1073741824
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x000000001a000000, Narrow klass shift: 0
+Encoding Range: [0x000000001a000000 - 0x000000011a000000), (4294967296 bytes)
+Klass Range:    [0x000000001a010000 - 0x000000005b000000), (1090453504 bytes)
+Klass ID Range:  [65536 - 1090519033) (1090453497)
+Protection zone: [0x000000001a000000 - 0x000000001a010000), (65536 bytes)
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 10 size 36 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+ CPUs: 16 total, 16 available
+ Memory: 7876M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Heap Region Size: 1M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 124M
+ Heap Max Capacity: 1970M
+ Pre-touch: Disabled
+ Parallel Workers: 13
+ Concurrent Workers: 3
+ Concurrent Refinement Workers: 13
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total reserved 2017280K, committed 129024K, used 38037K [0x0000000084e00000, 0x0000000100000000)
+  region size 1024K, 25 young (25600K), 0 survivors (0K)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+|   0|0x0000000084e00000, 0x0000000084f00000, 0x0000000084f00000|100%|HS|  |TAMS 0x0000000084e00000| PB 0x0000000084e00000| Complete |  0
+|   1|0x0000000084f00000, 0x0000000085000000, 0x0000000085000000|100%|HC|  |TAMS 0x0000000084f00000| PB 0x0000000084f00000| Complete |  0
+|   2|0x0000000085000000, 0x0000000085100000, 0x0000000085100000|100%|HC|  |TAMS 0x0000000085000000| PB 0x0000000085000000| Complete |  0
+|   3|0x0000000085100000, 0x0000000085200000, 0x0000000085200000|100%|HC|  |TAMS 0x0000000085100000| PB 0x0000000085100000| Complete |  0
+|   4|0x0000000085200000, 0x0000000085300000, 0x0000000085300000|100%|HS|  |TAMS 0x0000000085200000| PB 0x0000000085200000| Complete |  0
+|   5|0x0000000085300000, 0x0000000085400000, 0x0000000085400000|100%|HC|  |TAMS 0x0000000085300000| PB 0x0000000085300000| Complete |  0
+|   6|0x0000000085400000, 0x0000000085500000, 0x0000000085500000|100%|HC|  |TAMS 0x0000000085400000| PB 0x0000000085400000| Complete |  0
+|   7|0x0000000085500000, 0x0000000085600000, 0x0000000085600000|100%|HC|  |TAMS 0x0000000085500000| PB 0x0000000085500000| Complete |  0
+|   8|0x0000000085600000, 0x0000000085700000, 0x0000000085700000|100%|HC|  |TAMS 0x0000000085600000| PB 0x0000000085600000| Complete |  0
+|   9|0x0000000085700000, 0x0000000085800000, 0x0000000085800000|100%|HC|  |TAMS 0x0000000085700000| PB 0x0000000085700000| Complete |  0
+|  10|0x0000000085800000, 0x0000000085900000, 0x0000000085900000|100%|HC|  |TAMS 0x0000000085800000| PB 0x0000000085800000| Complete |  0
+|  11|0x0000000085900000, 0x0000000085a00000, 0x0000000085a00000|100%|HC|  |TAMS 0x0000000085900000| PB 0x0000000085900000| Complete |  0
+|  12|0x0000000085a00000, 0x0000000085a00000, 0x0000000085b00000|  0%| F|  |TAMS 0x0000000085a00000| PB 0x0000000085a00000| Untracked |  0
+|  13|0x0000000085b00000, 0x0000000085b00000, 0x0000000085c00000|  0%| F|  |TAMS 0x0000000085b00000| PB 0x0000000085b00000| Untracked |  0
+|  14|0x0000000085c00000, 0x0000000085c00000, 0x0000000085d00000|  0%| F|  |TAMS 0x0000000085c00000| PB 0x0000000085c00000| Untracked |  0
+|  15|0x0000000085d00000, 0x0000000085d00000, 0x0000000085e00000|  0%| F|  |TAMS 0x0000000085d00000| PB 0x0000000085d00000| Untracked |  0
+|  16|0x0000000085e00000, 0x0000000085e00000, 0x0000000085f00000|  0%| F|  |TAMS 0x0000000085e00000| PB 0x0000000085e00000| Untracked |  0
+|  17|0x0000000085f00000, 0x0000000085f00000, 0x0000000086000000|  0%| F|  |TAMS 0x0000000085f00000| PB 0x0000000085f00000| Untracked |  0
+|  18|0x0000000086000000, 0x0000000086000000, 0x0000000086100000|  0%| F|  |TAMS 0x0000000086000000| PB 0x0000000086000000| Untracked |  0
+|  19|0x0000000086100000, 0x0000000086100000, 0x0000000086200000|  0%| F|  |TAMS 0x0000000086100000| PB 0x0000000086100000| Untracked |  0
+|  20|0x0000000086200000, 0x0000000086200000, 0x0000000086300000|  0%| F|  |TAMS 0x0000000086200000| PB 0x0000000086200000| Untracked |  0
+|  21|0x0000000086300000, 0x0000000086300000, 0x0000000086400000|  0%| F|  |TAMS 0x0000000086300000| PB 0x0000000086300000| Untracked |  0
+|  22|0x0000000086400000, 0x0000000086400000, 0x0000000086500000|  0%| F|  |TAMS 0x0000000086400000| PB 0x0000000086400000| Untracked |  0
+|  23|0x0000000086500000, 0x0000000086500000, 0x0000000086600000|  0%| F|  |TAMS 0x0000000086500000| PB 0x0000000086500000| Untracked |  0
+|  24|0x0000000086600000, 0x0000000086600000, 0x0000000086700000|  0%| F|  |TAMS 0x0000000086600000| PB 0x0000000086600000| Untracked |  0
+|  25|0x0000000086700000, 0x0000000086700000, 0x0000000086800000|  0%| F|  |TAMS 0x0000000086700000| PB 0x0000000086700000| Untracked |  0
+|  26|0x0000000086800000, 0x0000000086800000, 0x0000000086900000|  0%| F|  |TAMS 0x0000000086800000| PB 0x0000000086800000| Untracked |  0
+|  27|0x0000000086900000, 0x0000000086900000, 0x0000000086a00000|  0%| F|  |TAMS 0x0000000086900000| PB 0x0000000086900000| Untracked |  0
+|  28|0x0000000086a00000, 0x0000000086a00000, 0x0000000086b00000|  0%| F|  |TAMS 0x0000000086a00000| PB 0x0000000086a00000| Untracked |  0
+|  29|0x0000000086b00000, 0x0000000086b00000, 0x0000000086c00000|  0%| F|  |TAMS 0x0000000086b00000| PB 0x0000000086b00000| Untracked |  0
+|  30|0x0000000086c00000, 0x0000000086c00000, 0x0000000086d00000|  0%| F|  |TAMS 0x0000000086c00000| PB 0x0000000086c00000| Untracked |  0
+|  31|0x0000000086d00000, 0x0000000086d00000, 0x0000000086e00000|  0%| F|  |TAMS 0x0000000086d00000| PB 0x0000000086d00000| Untracked |  0
+|  32|0x0000000086e00000, 0x0000000086e00000, 0x0000000086f00000|  0%| F|  |TAMS 0x0000000086e00000| PB 0x0000000086e00000| Untracked |  0
+|  33|0x0000000086f00000, 0x0000000086f00000, 0x0000000087000000|  0%| F|  |TAMS 0x0000000086f00000| PB 0x0000000086f00000| Untracked |  0
+|  34|0x0000000087000000, 0x0000000087000000, 0x0000000087100000|  0%| F|  |TAMS 0x0000000087000000| PB 0x0000000087000000| Untracked |  0
+|  35|0x0000000087100000, 0x0000000087100000, 0x0000000087200000|  0%| F|  |TAMS 0x0000000087100000| PB 0x0000000087100000| Untracked |  0
+|  36|0x0000000087200000, 0x0000000087200000, 0x0000000087300000|  0%| F|  |TAMS 0x0000000087200000| PB 0x0000000087200000| Untracked |  0
+|  37|0x0000000087300000, 0x0000000087300000, 0x0000000087400000|  0%| F|  |TAMS 0x0000000087300000| PB 0x0000000087300000| Untracked |  0
+|  38|0x0000000087400000, 0x0000000087400000, 0x0000000087500000|  0%| F|  |TAMS 0x0000000087400000| PB 0x0000000087400000| Untracked |  0
+|  39|0x0000000087500000, 0x0000000087500000, 0x0000000087600000|  0%| F|  |TAMS 0x0000000087500000| PB 0x0000000087500000| Untracked |  0
+|  40|0x0000000087600000, 0x0000000087600000, 0x0000000087700000|  0%| F|  |TAMS 0x0000000087600000| PB 0x0000000087600000| Untracked |  0
+|  41|0x0000000087700000, 0x0000000087700000, 0x0000000087800000|  0%| F|  |TAMS 0x0000000087700000| PB 0x0000000087700000| Untracked |  0
+|  42|0x0000000087800000, 0x0000000087800000, 0x0000000087900000|  0%| F|  |TAMS 0x0000000087800000| PB 0x0000000087800000| Untracked |  0
+|  43|0x0000000087900000, 0x0000000087900000, 0x0000000087a00000|  0%| F|  |TAMS 0x0000000087900000| PB 0x0000000087900000| Untracked |  0
+|  44|0x0000000087a00000, 0x0000000087a00000, 0x0000000087b00000|  0%| F|  |TAMS 0x0000000087a00000| PB 0x0000000087a00000| Untracked |  0
+|  45|0x0000000087b00000, 0x0000000087b00000, 0x0000000087c00000|  0%| F|  |TAMS 0x0000000087b00000| PB 0x0000000087b00000| Untracked |  0
+|  46|0x0000000087c00000, 0x0000000087c00000, 0x0000000087d00000|  0%| F|  |TAMS 0x0000000087c00000| PB 0x0000000087c00000| Untracked |  0
+|  47|0x0000000087d00000, 0x0000000087d00000, 0x0000000087e00000|  0%| F|  |TAMS 0x0000000087d00000| PB 0x0000000087d00000| Untracked |  0
+|  48|0x0000000087e00000, 0x0000000087e00000, 0x0000000087f00000|  0%| F|  |TAMS 0x0000000087e00000| PB 0x0000000087e00000| Untracked |  0
+|  49|0x0000000087f00000, 0x0000000087f00000, 0x0000000088000000|  0%| F|  |TAMS 0x0000000087f00000| PB 0x0000000087f00000| Untracked |  0
+|  50|0x0000000088000000, 0x0000000088000000, 0x0000000088100000|  0%| F|  |TAMS 0x0000000088000000| PB 0x0000000088000000| Untracked |  0
+|  51|0x0000000088100000, 0x0000000088100000, 0x0000000088200000|  0%| F|  |TAMS 0x0000000088100000| PB 0x0000000088100000| Untracked |  0
+|  52|0x0000000088200000, 0x0000000088200000, 0x0000000088300000|  0%| F|  |TAMS 0x0000000088200000| PB 0x0000000088200000| Untracked |  0
+|  53|0x0000000088300000, 0x0000000088300000, 0x0000000088400000|  0%| F|  |TAMS 0x0000000088300000| PB 0x0000000088300000| Untracked |  0
+|  54|0x0000000088400000, 0x0000000088400000, 0x0000000088500000|  0%| F|  |TAMS 0x0000000088400000| PB 0x0000000088400000| Untracked |  0
+|  55|0x0000000088500000, 0x0000000088500000, 0x0000000088600000|  0%| F|  |TAMS 0x0000000088500000| PB 0x0000000088500000| Untracked |  0
+|  56|0x0000000088600000, 0x0000000088600000, 0x0000000088700000|  0%| F|  |TAMS 0x0000000088600000| PB 0x0000000088600000| Untracked |  0
+|  57|0x0000000088700000, 0x0000000088700000, 0x0000000088800000|  0%| F|  |TAMS 0x0000000088700000| PB 0x0000000088700000| Untracked |  0
+|  58|0x0000000088800000, 0x0000000088800000, 0x0000000088900000|  0%| F|  |TAMS 0x0000000088800000| PB 0x0000000088800000| Untracked |  0
+|  59|0x0000000088900000, 0x0000000088900000, 0x0000000088a00000|  0%| F|  |TAMS 0x0000000088900000| PB 0x0000000088900000| Untracked |  0
+|  60|0x0000000088a00000, 0x0000000088a00000, 0x0000000088b00000|  0%| F|  |TAMS 0x0000000088a00000| PB 0x0000000088a00000| Untracked |  0
+|  61|0x0000000088b00000, 0x0000000088b00000, 0x0000000088c00000|  0%| F|  |TAMS 0x0000000088b00000| PB 0x0000000088b00000| Untracked |  0
+|  62|0x0000000088c00000, 0x0000000088c00000, 0x0000000088d00000|  0%| F|  |TAMS 0x0000000088c00000| PB 0x0000000088c00000| Untracked |  0
+|  63|0x0000000088d00000, 0x0000000088d00000, 0x0000000088e00000|  0%| F|  |TAMS 0x0000000088d00000| PB 0x0000000088d00000| Untracked |  0
+|  64|0x0000000088e00000, 0x0000000088e00000, 0x0000000088f00000|  0%| F|  |TAMS 0x0000000088e00000| PB 0x0000000088e00000| Untracked |  0
+|  65|0x0000000088f00000, 0x0000000088f00000, 0x0000000089000000|  0%| F|  |TAMS 0x0000000088f00000| PB 0x0000000088f00000| Untracked |  0
+|  66|0x0000000089000000, 0x0000000089000000, 0x0000000089100000|  0%| F|  |TAMS 0x0000000089000000| PB 0x0000000089000000| Untracked |  0
+|  67|0x0000000089100000, 0x0000000089100000, 0x0000000089200000|  0%| F|  |TAMS 0x0000000089100000| PB 0x0000000089100000| Untracked |  0
+|  68|0x0000000089200000, 0x0000000089200000, 0x0000000089300000|  0%| F|  |TAMS 0x0000000089200000| PB 0x0000000089200000| Untracked |  0
+|  69|0x0000000089300000, 0x0000000089300000, 0x0000000089400000|  0%| F|  |TAMS 0x0000000089300000| PB 0x0000000089300000| Untracked |  0
+|  70|0x0000000089400000, 0x0000000089400000, 0x0000000089500000|  0%| F|  |TAMS 0x0000000089400000| PB 0x0000000089400000| Untracked |  0
+|  71|0x0000000089500000, 0x0000000089500000, 0x0000000089600000|  0%| F|  |TAMS 0x0000000089500000| PB 0x0000000089500000| Untracked |  0
+|  72|0x0000000089600000, 0x0000000089600000, 0x0000000089700000|  0%| F|  |TAMS 0x0000000089600000| PB 0x0000000089600000| Untracked |  0
+|  73|0x0000000089700000, 0x0000000089700000, 0x0000000089800000|  0%| F|  |TAMS 0x0000000089700000| PB 0x0000000089700000| Untracked |  0
+|  74|0x0000000089800000, 0x0000000089800000, 0x0000000089900000|  0%| F|  |TAMS 0x0000000089800000| PB 0x0000000089800000| Untracked |  0
+|  75|0x0000000089900000, 0x0000000089900000, 0x0000000089a00000|  0%| F|  |TAMS 0x0000000089900000| PB 0x0000000089900000| Untracked |  0
+|  76|0x0000000089a00000, 0x0000000089a00000, 0x0000000089b00000|  0%| F|  |TAMS 0x0000000089a00000| PB 0x0000000089a00000| Untracked |  0
+|  77|0x0000000089b00000, 0x0000000089b00000, 0x0000000089c00000|  0%| F|  |TAMS 0x0000000089b00000| PB 0x0000000089b00000| Untracked |  0
+|  78|0x0000000089c00000, 0x0000000089c00000, 0x0000000089d00000|  0%| F|  |TAMS 0x0000000089c00000| PB 0x0000000089c00000| Untracked |  0
+|  79|0x0000000089d00000, 0x0000000089d00000, 0x0000000089e00000|  0%| F|  |TAMS 0x0000000089d00000| PB 0x0000000089d00000| Untracked |  0
+|  80|0x0000000089e00000, 0x0000000089e00000, 0x0000000089f00000|  0%| F|  |TAMS 0x0000000089e00000| PB 0x0000000089e00000| Untracked |  0
+|  81|0x0000000089f00000, 0x0000000089f00000, 0x000000008a000000|  0%| F|  |TAMS 0x0000000089f00000| PB 0x0000000089f00000| Untracked |  0
+|  82|0x000000008a000000, 0x000000008a000000, 0x000000008a100000|  0%| F|  |TAMS 0x000000008a000000| PB 0x000000008a000000| Untracked |  0
+|  83|0x000000008a100000, 0x000000008a100000, 0x000000008a200000|  0%| F|  |TAMS 0x000000008a100000| PB 0x000000008a100000| Untracked |  0
+|  84|0x000000008a200000, 0x000000008a200000, 0x000000008a300000|  0%| F|  |TAMS 0x000000008a200000| PB 0x000000008a200000| Untracked |  0
+|  85|0x000000008a300000, 0x000000008a300000, 0x000000008a400000|  0%| F|  |TAMS 0x000000008a300000| PB 0x000000008a300000| Untracked |  0
+|  86|0x000000008a400000, 0x000000008a400000, 0x000000008a500000|  0%| F|  |TAMS 0x000000008a400000| PB 0x000000008a400000| Untracked |  0
+|  87|0x000000008a500000, 0x000000008a500000, 0x000000008a600000|  0%| F|  |TAMS 0x000000008a500000| PB 0x000000008a500000| Untracked |  0
+|  88|0x000000008a600000, 0x000000008a600000, 0x000000008a700000|  0%| F|  |TAMS 0x000000008a600000| PB 0x000000008a600000| Untracked |  0
+|  89|0x000000008a700000, 0x000000008a700000, 0x000000008a800000|  0%| F|  |TAMS 0x000000008a700000| PB 0x000000008a700000| Untracked |  0
+|  90|0x000000008a800000, 0x000000008a800000, 0x000000008a900000|  0%| F|  |TAMS 0x000000008a800000| PB 0x000000008a800000| Untracked |  0
+|  91|0x000000008a900000, 0x000000008a900000, 0x000000008aa00000|  0%| F|  |TAMS 0x000000008a900000| PB 0x000000008a900000| Untracked |  0
+|  92|0x000000008aa00000, 0x000000008aa00000, 0x000000008ab00000|  0%| F|  |TAMS 0x000000008aa00000| PB 0x000000008aa00000| Untracked |  0
+|  93|0x000000008ab00000, 0x000000008ab00000, 0x000000008ac00000|  0%| F|  |TAMS 0x000000008ab00000| PB 0x000000008ab00000| Untracked |  0
+|  94|0x000000008ac00000, 0x000000008ac00000, 0x000000008ad00000|  0%| F|  |TAMS 0x000000008ac00000| PB 0x000000008ac00000| Untracked |  0
+|  95|0x000000008ad00000, 0x000000008ad00000, 0x000000008ae00000|  0%| F|  |TAMS 0x000000008ad00000| PB 0x000000008ad00000| Untracked |  0
+|  96|0x000000008ae00000, 0x000000008ae00000, 0x000000008af00000|  0%| F|  |TAMS 0x000000008ae00000| PB 0x000000008ae00000| Untracked |  0
+|  97|0x000000008af00000, 0x000000008af00000, 0x000000008b000000|  0%| F|  |TAMS 0x000000008af00000| PB 0x000000008af00000| Untracked |  0
+|  98|0x000000008b000000, 0x000000008b000000, 0x000000008b100000|  0%| F|  |TAMS 0x000000008b000000| PB 0x000000008b000000| Untracked |  0
+|  99|0x000000008b100000, 0x000000008b200000, 0x000000008b200000|100%| E|  |TAMS 0x000000008b100000| PB 0x000000008b100000| Complete |  0
+| 100|0x000000008b200000, 0x000000008b300000, 0x000000008b300000|100%| E|CS|TAMS 0x000000008b200000| PB 0x000000008b200000| Complete |  0
+| 101|0x000000008b300000, 0x000000008b400000, 0x000000008b400000|100%| E|CS|TAMS 0x000000008b300000| PB 0x000000008b300000| Complete |  0
+| 102|0x000000008b400000, 0x000000008b500000, 0x000000008b500000|100%| E|CS|TAMS 0x000000008b400000| PB 0x000000008b400000| Complete |  0
+| 103|0x000000008b500000, 0x000000008b600000, 0x000000008b600000|100%| E|CS|TAMS 0x000000008b500000| PB 0x000000008b500000| Complete |  0
+| 104|0x000000008b600000, 0x000000008b700000, 0x000000008b700000|100%| E|CS|TAMS 0x000000008b600000| PB 0x000000008b600000| Complete |  0
+| 105|0x000000008b700000, 0x000000008b800000, 0x000000008b800000|100%| E|CS|TAMS 0x000000008b700000| PB 0x000000008b700000| Complete |  0
+| 106|0x000000008b800000, 0x000000008b900000, 0x000000008b900000|100%| E|CS|TAMS 0x000000008b800000| PB 0x000000008b800000| Complete |  0
+| 107|0x000000008b900000, 0x000000008ba00000, 0x000000008ba00000|100%| E|CS|TAMS 0x000000008b900000| PB 0x000000008b900000| Complete |  0
+| 108|0x000000008ba00000, 0x000000008bb00000, 0x000000008bb00000|100%| E|CS|TAMS 0x000000008ba00000| PB 0x000000008ba00000| Complete |  0
+| 109|0x000000008bb00000, 0x000000008bc00000, 0x000000008bc00000|100%| E|CS|TAMS 0x000000008bb00000| PB 0x000000008bb00000| Complete |  0
+| 110|0x000000008bc00000, 0x000000008bd00000, 0x000000008bd00000|100%| E|CS|TAMS 0x000000008bc00000| PB 0x000000008bc00000| Complete |  0
+| 111|0x000000008bd00000, 0x000000008be00000, 0x000000008be00000|100%| E|CS|TAMS 0x000000008bd00000| PB 0x000000008bd00000| Complete |  0
+| 112|0x000000008be00000, 0x000000008bf00000, 0x000000008bf00000|100%| E|CS|TAMS 0x000000008be00000| PB 0x000000008be00000| Complete |  0
+| 113|0x000000008bf00000, 0x000000008c000000, 0x000000008c000000|100%| E|CS|TAMS 0x000000008bf00000| PB 0x000000008bf00000| Complete |  0
+| 114|0x000000008c000000, 0x000000008c100000, 0x000000008c100000|100%| E|CS|TAMS 0x000000008c000000| PB 0x000000008c000000| Complete |  0
+| 115|0x000000008c100000, 0x000000008c200000, 0x000000008c200000|100%| E|CS|TAMS 0x000000008c100000| PB 0x000000008c100000| Complete |  0
+| 116|0x000000008c200000, 0x000000008c300000, 0x000000008c300000|100%| E|CS|TAMS 0x000000008c200000| PB 0x000000008c200000| Complete |  0
+| 117|0x000000008c300000, 0x000000008c400000, 0x000000008c400000|100%| E|CS|TAMS 0x000000008c300000| PB 0x000000008c300000| Complete |  0
+| 118|0x000000008c400000, 0x000000008c500000, 0x000000008c500000|100%| E|CS|TAMS 0x000000008c400000| PB 0x000000008c400000| Complete |  0
+| 119|0x000000008c500000, 0x000000008c600000, 0x000000008c600000|100%| E|CS|TAMS 0x000000008c500000| PB 0x000000008c500000| Complete |  0
+| 120|0x000000008c600000, 0x000000008c700000, 0x000000008c700000|100%| E|CS|TAMS 0x000000008c600000| PB 0x000000008c600000| Complete |  0
+| 121|0x000000008c700000, 0x000000008c800000, 0x000000008c800000|100%| E|CS|TAMS 0x000000008c700000| PB 0x000000008c700000| Complete |  0
+| 122|0x000000008c800000, 0x000000008c900000, 0x000000008c900000|100%| E|CS|TAMS 0x000000008c800000| PB 0x000000008c800000| Complete |  0
+| 123|0x000000008c900000, 0x000000008ca00000, 0x000000008ca00000|100%| E|CS|TAMS 0x000000008c900000| PB 0x000000008c900000| Complete |  0
+|1968|0x00000000ffe00000, 0x00000000fff00000, 0x00000000fff00000|100%| O|  |TAMS 0x00000000ffe00000| PB 0x00000000ffe00000| Untracked |  0
+|1969|0x00000000fff00000, 0x00000000fff256a0, 0x0000000100000000| 14%| O|  |TAMS 0x00000000fff00000| PB 0x00000000fff00000| Untracked |  0
+
+Card table byte_map: [0x000001ab33c30000,0x000001ab34010000] _byte_map_base: 0x000001ab33809000
+
+Marking Bits: (CMBitMap*) 0x000001ab1b7d85b0
+ Bits: [0x000001ab34010000, 0x000001ab35ed8000)
+
+Polling page: 0x000001ab19520000
+
+Metaspace:
+Metaspace        used 11365K, committed 11520K, reserved 1114112K
+ class space     used 1067K, committed 1152K, reserved 1048576K
+
+Usage:
+  Non-class:     10.06 MB used.
+      Class:      1.04 MB used.
+       Both:     11.10 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,      10.12 MB ( 16%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,       1.12 MB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,      11.25 MB (  1%) committed. 
+
+Chunk freelists:
+   Non-Class:  5.00 MB
+       Class:  14.76 MB
+        Both:  19.76 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 21.00 MB
+CDS: on
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x000000001a000000, Narrow klass shift: 0
+Encoding Range: [0x000000001a000000 - 0x000000011a000000), (4294967296 bytes)
+Klass Range:    [0x000000001a010000 - 0x000000005b000000), (1090453504 bytes)
+Klass ID Range:  [65536 - 1090519033) (1090453497)
+Protection zone: [0x000000001a000000 - 0x000000001a010000), (65536 bytes)
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 0.
+num_arena_births: 94.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 180.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 147.
+num_chunk_merges: 0.
+num_chunk_splits: 86.
+num_chunks_enlarged: 49.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=119232Kb used=461Kb max_used=461Kb free=118770Kb
+ bounds [0x000001ab2bb60000, 0x000001ab2bdd0000, 0x000001ab32fd0000]
+CodeHeap 'profiled nmethods': size=119104Kb used=2956Kb max_used=2956Kb free=116147Kb
+ bounds [0x000001ab23fd0000, 0x000001ab242c0000, 0x000001ab2b420000]
+CodeHeap 'non-nmethods': size=7424Kb used=1570Kb max_used=3324Kb free=5853Kb
+ bounds [0x000001ab2b420000, 0x000001ab2b770000, 0x000001ab2bb60000]
+CodeCache: size=245760Kb, used=4987Kb, max_used=6741Kb, free=240770Kb
+ total_blobs=2690, nmethods=1983, adapters=610, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (20 events):
+Event: 1534.142 Thread 0x000001ab383cafb0 1974   !   4       sun.awt.AWTAutoShutdown::setToolkitBusy (124 bytes)
+Event: 1534.176 Thread 0x000001ab383cafb0 nmethod 1974 0x000001ab2bbd2d08 code [0x000001ab2bbd2e00, 0x000001ab2bbd35e8]
+Event: 3976.010 Thread 0x000001ab383cc330 1975       3       java.awt.RenderingHints::put (45 bytes)
+Event: 3976.051 Thread 0x000001ab383cc330 nmethod 1975 0x000001ab242ae888 code [0x000001ab242ae980, 0x000001ab242af228]
+Event: 3976.274 Thread 0x000001ab383cc330 1976       3       java.lang.invoke.InnerClassLambdaMetafactory::methodDesc (45 bytes)
+Event: 3976.353 Thread 0x000001ab383cc330 nmethod 1976 0x000001ab242af288 code [0x000001ab242af380, 0x000001ab242b0ff0]
+Event: 3976.353 Thread 0x000001ab383cc330 1977       3       java.lang.invoke.MethodHandle::isBuiltinLoader (24 bytes)
+Event: 3976.366 Thread 0x000001ab383cc330 nmethod 1977 0x000001ab242b1008 code [0x000001ab242b1100, 0x000001ab242b1358]
+Event: 5569.385 Thread 0x000001ab383cc330 1978   !   3       java.awt.Toolkit::setDesktopProperty (70 bytes)
+Event: 5569.416 Thread 0x000001ab383cc330 nmethod 1978 0x000001ab242b1388 code [0x000001ab242b1480, 0x000001ab242b1c70]
+Event: 5923.226 Thread 0x000001ab383cc330 1979       3       java.lang.Integer::equals (31 bytes)
+Event: 5923.235 Thread 0x000001ab383cc330 nmethod 1979 0x000001ab242b1c88 code [0x000001ab242b1d80, 0x000001ab242b2168]
+Event: 5925.761 Thread 0x000001ab383cc330 1980       3       java.lang.Boolean::valueOf (14 bytes)
+Event: 5925.773 Thread 0x000001ab383cc330 nmethod 1980 0x000001ab242b2188 code [0x000001ab242b2280, 0x000001ab242b23e0]
+Event: 5947.472 Thread 0x000001ab383cc330 1981       3       java.awt.Color::<init> (72 bytes)
+Event: 5947.483 Thread 0x000001ab383cc330 nmethod 1981 0x000001ab242b2488 code [0x000001ab242b2580, 0x000001ab242b27e8]
+Event: 5947.483 Thread 0x000001ab383cc330 1983       3       java.awt.Color::<init> (11 bytes)
+Event: 5947.485 Thread 0x000001ab383cc330 nmethod 1983 0x000001ab242b2808 code [0x000001ab242b2900, 0x000001ab242b2a38]
+Event: 5947.485 Thread 0x000001ab383cc330 1982       3       java.awt.Color::testColorValueRange (121 bytes)
+Event: 5947.497 Thread 0x000001ab383cc330 nmethod 1982 0x000001ab242b2b08 code [0x000001ab242b2c00, 0x000001ab242b31c0]
+
+GC Heap Usage History (0 events):
+No events
+
+Metaspace Usage History (0 events):
+No events
+
+Dll operation events (9 events):
+Event: 0.010 Loaded shared library C:\Program Files\Java\jdk-25\bin\java.dll
+Event: 0.044 Loaded shared library C:\Program Files\Java\jdk-25\bin\net.dll
+Event: 0.045 Loaded shared library C:\Program Files\Java\jdk-25\bin\nio.dll
+Event: 0.047 Loaded shared library C:\Program Files\Java\jdk-25\bin\zip.dll
+Event: 0.056 Loaded shared library C:\Program Files\Java\jdk-25\bin\jimage.dll
+Event: 0.063 Loaded shared library C:\Program Files\Java\jdk-25\bin\awt.dll
+Event: 0.197 Loaded shared library C:\Program Files\Java\jdk-25\bin\verify.dll
+Event: 0.258 Loaded shared library C:\Program Files\Java\jdk-25\bin\freetype.dll
+Event: 0.259 Loaded shared library C:\Program Files\Java\jdk-25\bin\fontmanager.dll
+
+Deoptimization events (20 events):
+Event: 0.570 Thread 0x000001ab3dd2bbc0 Uncommon trap: trap_request=0xffffff45 fr.pc=0x000001ab2bbb9778 relative=0x00000000000003f8
+Event: 0.570 Thread 0x000001ab3dd2bbc0 Uncommon trap: reason=unstable_if action=reinterpret pc=0x000001ab2bbb9778 method=java.lang.Character.isSurrogate(C)Z @ 3 c2
+Event: 0.570 Thread 0x000001ab3dd2bbc0 DEOPT PACKING pc=0x000001ab2bbb9778 sp=0x00000077964fd3a0
+Event: 0.570 Thread 0x000001ab3dd2bbc0 DEOPT UNPACKING pc=0x000001ab2b542702 sp=0x00000077964fd2b8 mode 2
+Event: 0.591 Thread 0x000001ab3dd2bbc0 Uncommon trap: trap_request=0xffffff45 fr.pc=0x000001ab2bbae08c relative=0x000000000000040c
+Event: 0.591 Thread 0x000001ab3dd2bbc0 Uncommon trap: reason=unstable_if action=reinterpret pc=0x000001ab2bbae08c method=java.lang.CharacterDataLatin1.isUpperCase(I)Z @ 7 c2
+Event: 0.591 Thread 0x000001ab3dd2bbc0 DEOPT PACKING pc=0x000001ab2bbae08c sp=0x00000077964fd8b0
+Event: 0.591 Thread 0x000001ab3dd2bbc0 DEOPT UNPACKING pc=0x000001ab2b542702 sp=0x00000077964fd7b8 mode 2
+Event: 0.592 Thread 0x000001ab3dd2bbc0 Uncommon trap: trap_request=0xffffff54 fr.pc=0x000001ab2bbb5808 relative=0x0000000000000088
+Event: 0.592 Thread 0x000001ab3dd2bbc0 Uncommon trap: reason=speculate_null_check action=make_not_entrant pc=0x000001ab2bbb5808 method=jdk.internal.misc.Unsafe.getIntUnaligned(Ljava/lang/Object;JZ)I @ 5 c2
+Event: 0.592 Thread 0x000001ab3dd2bbc0 DEOPT PACKING pc=0x000001ab2bbb5808 sp=0x00000077964fd5a0
+Event: 0.592 Thread 0x000001ab3dd2bbc0 DEOPT UNPACKING pc=0x000001ab2b542702 sp=0x00000077964fd400 mode 2
+Event: 0.592 Thread 0x000001ab3dd2bbc0 Uncommon trap: trap_request=0xffffff54 fr.pc=0x000001ab2bbb2960 relative=0x0000000000000060
+Event: 0.592 Thread 0x000001ab3dd2bbc0 Uncommon trap: reason=speculate_null_check action=make_not_entrant pc=0x000001ab2bbb2960 method=jdk.internal.misc.Unsafe.getIntUnaligned(Ljava/lang/Object;JZ)I @ 5 c2
+Event: 0.592 Thread 0x000001ab3dd2bbc0 DEOPT PACKING pc=0x000001ab2bbb2960 sp=0x00000077964fd4a0
+Event: 0.592 Thread 0x000001ab3dd2bbc0 DEOPT UNPACKING pc=0x000001ab2b542702 sp=0x00000077964fd3f8 mode 2
+Event: 0.611 Thread 0x000001ab3dd2bbc0 Uncommon trap: trap_request=0xffffff45 fr.pc=0x000001ab2bbb8534 relative=0x00000000000000b4
+Event: 0.611 Thread 0x000001ab3dd2bbc0 Uncommon trap: reason=unstable_if action=reinterpret pc=0x000001ab2bbb8534 method=java.lang.ThreadLocal.getMap(Ljava/lang/Thread;)Ljava/lang/ThreadLocal$ThreadLocalMap; @ 4 c2
+Event: 0.611 Thread 0x000001ab3dd2bbc0 DEOPT PACKING pc=0x000001ab2bbb8534 sp=0x00000077964fdc20
+Event: 0.611 Thread 0x000001ab3dd2bbc0 DEOPT UNPACKING pc=0x000001ab2b542702 sp=0x00000077964fdb50 mode 2
+
+Classes loaded (20 events):
+Event: 0.657 Loading class java/util/PriorityQueue
+Event: 0.657 Loading class java/util/PriorityQueue done
+Event: 0.658 Loading class javax/swing/TimerQueue$DelayedTimer
+Event: 0.658 Loading class java/util/concurrent/Delayed
+Event: 0.658 Loading class java/util/concurrent/Delayed done
+Event: 0.658 Loading class javax/swing/TimerQueue$DelayedTimer done
+Event: 0.658 Loading class java/awt/TextComponent
+Event: 0.659 Loading class java/awt/TextComponent done
+Event: 0.663 Loading class java/awt/Container$MouseEventTargetFilter
+Event: 0.664 Loading class java/awt/Container$EventTargetFilter
+Event: 0.664 Loading class java/awt/Container$EventTargetFilter done
+Event: 0.664 Loading class java/awt/Container$MouseEventTargetFilter done
+Event: 0.664 Loading class java/awt/event/MouseWheelEvent
+Event: 0.664 Loading class java/awt/event/MouseWheelEvent done
+Event: 2.008 Loading class java/lang/FdLibm$Acos
+Event: 2.008 Loading class java/lang/FdLibm$Acos done
+Event: 2.008 Loading class java/lang/FdLibm
+Event: 2.008 Loading class java/lang/FdLibm done
+Event: 11.549 Loading class sun/awt/SunToolkit$1
+Event: 11.550 Loading class sun/awt/SunToolkit$1 done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (20 events):
+Event: 0.118 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c79f468}: 'long java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object)'> (0x000000008c79f468) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.118 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c7a7d18}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, long, java.lang.Object)'> (0x000000008c7a7d18) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.119 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c7afe68}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, long, java.lang.Object)'> (0x000000008c7afe68) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.119 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c7b8678}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, long)'> (0x000000008c7b8678) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.134 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c7e6a98}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x000000008c7e6a98) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.142 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c6d7118}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x000000008c6d7118) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.148 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c53ff00}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, int, java.lang.Object)'> (0x000000008c53ff00) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.173 Thread 0x000001ab192a08f0 Exception <a 'java/lang/ClassNotFoundException'{0x000000008c36cad8}: com/sun/swing/internal/plaf/metal/resources/spi/metalProvider> (0x000000008c36cad8) 
+thrown [s\open\src\hotspot\share\classfile\systemDictionary.cpp, line 327]
+Event: 0.174 Thread 0x000001ab192a08f0 Exception <a 'java/lang/ClassNotFoundException'{0x000000008c370548}: com/sun/swing/internal/plaf/basic/resources/spi/basicProvider> (0x000000008c370548) 
+thrown [s\open\src\hotspot\share\classfile\systemDictionary.cpp, line 327]
+Event: 0.181 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c3a0198}: 'int java.lang.invoke.Invokers$Holder.invokeExact_MT(java.lang.Object, java.lang.Object)'> (0x000000008c3a0198) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.264 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c0adc60}: 'long java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, long, long, long, long)'> (0x000000008c0adc60) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.265 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c0b6830}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object, long, long)'> (0x000000008c0b6830) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.265 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c0cf1e8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object, long, java.lang.Object)'> (0x000000008c0cf1e8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.266 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c0d7e20}: 'long java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, long, long)'> (0x000000008c0d7e20) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.268 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c0fa258}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, int, java.lang.Object)'> (0x000000008c0fa258) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.287 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008bf6c760}: 'void java.lang.invoke.DelegatingMethodHandle$Holder.reinvoke_L(java.lang.Object, java.lang.Object, java.lang.Object, long, float)'> (0x000000008bf6c760) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.289 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008bf84eb8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, long)'> (0x000000008bf84eb8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.291 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008bfa7200}: 'float java.lang.invoke.DelegatingMethodHandle$Holder.reinvoke_L(java.lang.Object, java.lang.Object, java.lang.Object, long)'> (0x000000008bfa7200) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.373 Thread 0x000001ab3d844a30 Exception <a 'java/lang/NoSuchMethodError'{0x000000008c610030}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(java.lang.Object, java.lang.Object)'> (0x000000008c610030) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 0.384 Thread 0x000001ab192a08f0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008bcae9f8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object)'> (0x000000008bcae9f8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+
+VM Operations (20 events):
+Event: 0.377 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 0.377 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 0.425 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 0.425 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 60.218 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation)
+Event: 60.218 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation) done
+Event: 60.218 Executing non-safepoint VM operation: RendezvousGCThreads
+Event: 60.218 Executing non-safepoint VM operation: RendezvousGCThreads done
+Event: 4034.142 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation)
+Event: 4034.143 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation) done
+Event: 4034.145 Executing non-safepoint VM operation: RendezvousGCThreads
+Event: 4034.145 Executing non-safepoint VM operation: RendezvousGCThreads done
+Event: 5597.362 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation)
+Event: 5597.364 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation) done
+Event: 5597.365 Executing non-safepoint VM operation: RendezvousGCThreads
+Event: 5597.365 Executing non-safepoint VM operation: RendezvousGCThreads done
+Event: 5957.932 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation)
+Event: 5957.934 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation) done
+Event: 5957.936 Executing non-safepoint VM operation: RendezvousGCThreads
+Event: 5957.936 Executing non-safepoint VM operation: RendezvousGCThreads done
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (20 events):
+Event: 0.031 Thread 0x000001ab192a08f0 Thread added: 0x000001ab383cc330
+Event: 0.036 Thread 0x000001ab192a08f0 Thread added: 0x000001ab3d09b580
+Event: 0.038 Thread 0x000001ab192a08f0 Thread added: 0x000001ab3d0a1f60
+Event: 0.046 Thread 0x000001ab383cc330 Thread added: 0x000001ab383f9290
+Event: 0.092 Thread 0x000001ab383f9290 Thread added: 0x000001ab383fa2b0
+Event: 0.101 Thread 0x000001ab192a08f0 Thread added: 0x000001ab3d58ef80
+Event: 0.101 Thread 0x000001ab192a08f0 Thread added: 0x000001ab3d58f740
+Event: 0.102 Thread 0x000001ab192a08f0 Thread added: 0x000001ab3d844a30
+Event: 0.295 Thread 0x000001ab192a08f0 Thread added: 0x000001ab3dd2bbc0
+Event: 0.357 Thread 0x000001ab192a08f0 Thread added: 0x000001ab3da865f0
+Event: 0.424 Thread 0x000001ab192a08f0 Thread exited: 0x000001ab192a08f0
+Event: 0.424 Thread 0x000001ab192a08f0 Thread added: 0x000001ab192a08f0
+Event: 0.453 Thread 0x000001ab383fa2b0 Thread added: 0x000001ab383fc2f0
+Event: 0.455 Thread 0x000001ab383f9290 Thread added: 0x000001ab383f9aa0
+Event: 0.658 Thread 0x000001ab3dd2bbc0 Thread added: 0x000001ab3db17000
+Event: 0.783 Thread 0x000001ab383f9aa0 Thread exited: 0x000001ab383f9aa0
+Event: 5.363 Thread 0x000001ab3da865f0 Thread exited: 0x000001ab3da865f0
+Event: 5.520 Thread 0x000001ab383fc2f0 Thread exited: 0x000001ab383fc2f0
+Event: 6.447 Thread 0x000001ab383fa2b0 Thread exited: 0x000001ab383fa2b0
+Event: 7.890 Thread 0x000001ab383f9290 Thread exited: 0x000001ab383f9290
+
+
+Dynamic libraries:
+0x00007ff7ea9e0000 - 0x00007ff7ea9f0000 	C:\Program Files\Java\jdk-25\bin\java.exe
+0x00007ff8dc500000 - 0x00007ff8dc767000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ff8da460000 - 0x00007ff8da529000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ff8d9090000 - 0x00007ff8d9484000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ff8d8f40000 - 0x00007ff8d908b000 	C:\Windows\System32\ucrtbase.dll
+0x00007ff880da0000 - 0x00007ff880db7000 	C:\Program Files\Java\jdk-25\bin\jli.dll
+0x00007ff880d80000 - 0x00007ff880d9e000 	C:\Program Files\Java\jdk-25\bin\VCRUNTIME140.dll
+0x00007ff8da810000 - 0x00007ff8da9d5000 	C:\Windows\System32\USER32.dll
+0x00007ff8da130000 - 0x00007ff8da157000 	C:\Windows\System32\win32u.dll
+0x00007ff8ca130000 - 0x00007ff8ca3c3000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8115_none_3e075c82e3354f9c\COMCTL32.dll
+0x00007ff8da430000 - 0x00007ff8da45b000 	C:\Windows\System32\GDI32.dll
+0x00007ff8da9e0000 - 0x00007ff8daa89000 	C:\Windows\System32\msvcrt.dll
+0x00007ff8da160000 - 0x00007ff8da28a000 	C:\Windows\System32\gdi32full.dll
+0x00007ff8da080000 - 0x00007ff8da123000 	C:\Windows\System32\msvcp_win.dll
+0x00007ff8daa90000 - 0x00007ff8daac2000 	C:\Windows\System32\IMM32.DLL
+0x000000005b9b0000 - 0x000000005b9bc000 	C:\Program Files (x86)\360\Total Security\safemon\SafeWrapper.dll
+0x00007ff8db210000 - 0x00007ff8db2c6000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ff8dbd80000 - 0x00007ff8dbe27000 	C:\Windows\System32\sechost.dll
+0x00007ff8da530000 - 0x00007ff8da648000 	C:\Windows\System32\RPCRT4.dll
+0x00007ff87fd90000 - 0x00007ff87fe3c000 	C:\Program Files (x86)\360\Total Security\safemon\libzdtp64.dll
+0x00007ff8db340000 - 0x00007ff8dbaa6000 	C:\Windows\System32\SHELL32.dll
+0x00007ff8d8dd0000 - 0x00007ff8d8f3a000 	C:\Windows\System32\wintypes.dll
+0x00007ff8dc0a0000 - 0x00007ff8dc422000 	C:\Windows\System32\combase.dll
+0x00007ff8db2d0000 - 0x00007ff8db336000 	C:\Windows\System32\SHLWAPI.dll
+0x00007ff8d9490000 - 0x00007ff8d9cf5000 	C:\Windows\System32\Windows.Storage.dll
+0x00007ff8d88b0000 - 0x00007ff8d88bb000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ff880d70000 - 0x00007ff880d7c000 	C:\Program Files\Java\jdk-25\bin\vcruntime140_1.dll
+0x00007ff87b430000 - 0x00007ff87b4bd000 	C:\Program Files\Java\jdk-25\bin\msvcp140.dll
+0x00007ff834af0000 - 0x00007ff83594f000 	C:\Program Files\Java\jdk-25\bin\server\jvm.dll
+0x00007ff8dc430000 - 0x00007ff8dc4b0000 	C:\Windows\System32\WS2_32.dll
+0x00007ff8d8c30000 - 0x00007ff8d8c8e000 	C:\Windows\SYSTEM32\POWRPROF.dll
+0x00007ff8d1eb0000 - 0x00007ff8d1ee6000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ff8d8c10000 - 0x00007ff8d8c24000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ff8d7af0000 - 0x00007ff8d7b0b000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ff880d60000 - 0x00007ff880d6a000 	C:\Program Files\Java\jdk-25\bin\jimage.dll
+0x00007ff8d6b90000 - 0x00007ff8d6dd2000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ff8db130000 - 0x00007ff8db207000 	C:\Windows\System32\OLEAUT32.dll
+0x00007ff8c71a0000 - 0x00007ff8c71db000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ff8d9dc0000 - 0x00007ff8d9e65000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ff880d40000 - 0x00007ff880d5f000 	C:\Program Files\Java\jdk-25\bin\java.dll
+0x00007ff8da290000 - 0x00007ff8da427000 	C:\Windows\System32\ole32.dll
+0x00007ff8dbe40000 - 0x00007ff8dbf37000 	C:\Windows\System32\SHCORE.dll
+0x00007ff8d8cf0000 - 0x00007ff8d8d19000 	C:\Windows\SYSTEM32\profapi.dll
+0x00007ff880d20000 - 0x00007ff880d32000 	C:\Program Files\Java\jdk-25\bin\net.dll
+0x00007ff8d8060000 - 0x00007ff8d80cc000 	C:\Windows\system32\mswsock.dll
+0x00007ff880d00000 - 0x00007ff880d16000 	C:\Program Files\Java\jdk-25\bin\nio.dll
+0x00007ff87b410000 - 0x00007ff87b427000 	C:\Program Files\Java\jdk-25\bin\zip.dll
+0x00007ff874d90000 - 0x00007ff874f14000 	C:\Program Files\Java\jdk-25\bin\awt.dll
+0x00007ff8d5eb0000 - 0x00007ff8d5f4f000 	C:\Windows\SYSTEM32\apphelp.dll
+0x00007ff8d6520000 - 0x00007ff8d654f000 	C:\Windows\system32\DWMAPI.DLL
+0x00007ff8d6280000 - 0x00007ff8d6329000 	C:\Windows\system32\uxtheme.dll
+0x00007ff8693c0000 - 0x00007ff8694cf000 	C:\Windows\system32\opengl32.dll
+0x00007ff869360000 - 0x00007ff86938d000 	C:\Windows\SYSTEM32\GLU32.dll
+0x00007ff8d6360000 - 0x00007ff8d63a3000 	C:\Windows\SYSTEM32\dxcore.dll
+0x00007ff8dbf40000 - 0x00007ff8dc09c000 	C:\Windows\System32\MSCTF.dll
+0x00007ff880cf0000 - 0x00007ff880d00000 	C:\Program Files\Java\jdk-25\bin\verify.dll
+0x00007ff87b380000 - 0x00007ff87b407000 	C:\Program Files\Java\jdk-25\bin\freetype.dll
+0x00007ff839c80000 - 0x00007ff839d6e000 	C:\Program Files\Java\jdk-25\bin\fontmanager.dll
+0x00007ff8dbab0000 - 0x00007ff8dbb5e000 	C:\Windows\System32\clbcatq.dll
+0x00007ff8d47c0000 - 0x00007ff8d49ee000 	C:\Windows\SYSTEM32\WindowsCodecs.dll
+0x00007ff89c680000 - 0x00007ff89c6da000 	C:\Windows\system32\dataexchange.dll
+0x00007ff8ce6c0000 - 0x00007ff8ce90d000 	C:\Windows\system32\twinapi.appcore.dll
+0x00007ff8b1350000 - 0x00007ff8b1498000 	C:\Windows\SYSTEM32\textinputframework.dll
+0x00007ff8826d0000 - 0x00007ff88274b000 	C:\Windows\system32\Ninput.dll
+0x00007ff8d5b90000 - 0x00007ff8d5cb7000 	C:\Windows\SYSTEM32\CoreMessaging.dll
+0x00007ff8bcb80000 - 0x00007ff8bce62000 	C:\Windows\SYSTEM32\CoreUIComponents.dll
+0x00007ff8d8360000 - 0x00007ff8d836c000 	C:\Windows\SYSTEM32\CRYPTBASE.DLL
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Java\jdk-25\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8115_none_3e075c82e3354f9c;C:\Program Files (x86)\360\Total Security\safemon;C:\Program Files\Java\jdk-25\bin\server
+
+VM Arguments:
+jvm_args: --enable-preview -XX:+ShowCodeDetailsInExceptionMessages 
+java_command: bank.management.system.SignupOne
+java_class_path (initial): C:\Users\shubh\AppData\Roaming\Code\User\workspaceStorage\78ea0b8d80a2e28c39ef97dd9dd51aaf\redhat.java\jdt_ws\bank.management.system_6fcf5974\bin;c:\Users\shubh\Downloads\bank.management.system\lib\jcalendar-tz-1.3.3-4.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 12                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 13                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 130023424                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 2065694720                                {product} {ergonomic}
+   size_t MaxNewSize                               = 1239416832                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 7602176                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122093568                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 121962496                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+     bool ShowCodeDetailsInExceptionMessages       = true                                   {manageable} {command line}
+   size_t SoftMaxHeapSize                          = 2065694720                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+IMPLEMENTOR="Oracle Corporation" 
+JAVA_RUNTIME_VERSION="25.0.1+8-LTS-27" 
+JAVA_VERSION="25.0.1" 
+JAVA_VERSION_DATE="2025-10-21" 
+LIBC="default" 
+MODULES="java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.cryptoki jdk.crypto.ec jdk.crypto.mscapi jdk.dynalink jdk.internal.ed jdk.editpad jdk.internal.vm.ci jdk.graal.compiler jdk.graal.compiler.management jdk.hotspot.agent jdk.httpserver jdk.incubator.vector jdk.internal.le jdk.internal.md jdk.jartool jdk.javadoc jdk.jcmd jdk.management jdk.management.agent jdk.jconsole jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jlink jdk.jpackage jdk.jshell jdk.jsobject jdk.jstatd jdk.localedata jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.nio.mapmode jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom" 
+OS_ARCH="x86_64" 
+OS_NAME="Windows" 
+SOURCE=".:git:862c85bc42b7 open:git:78770bfaefd2" 
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk-25
+PATH=c:\Users\shubh\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\shubh\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\Users\shubh\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\gradle\latest\bin;C:\Users\shubh\AppData\Roaming\Code\User\globalStorage\pleiades.java-extension-pack-jdk\maven\latest\bin;C:\Program Files\Java\jdk-25\bin;C:\Users\shubh\AppData\Local\Programs\Microsoft VS Code;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\MinGW\bin;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\MongoDB\Server\8.2\bin;C:\Users\shubh\AppData\Local\Microsoft\WindowsApps;C:\Users\shubh\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\Java\jdk-24\bin;C:\MinGW\bin;D:\IntelliJ IDEA 2025.2.2\bin;C:\Users\shubh\AppData\Roaming\npm;C:\Program Files\nodejs\;c:\Users\shubh\.vscode\extensions\vscjava.vscode-java-debug-0.58.2026033105\bundled\scripts\noConfigScripts
+USERNAME=shubh
+LANG=en_US.UTF-8
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+TMP=C:\Users\shubh\AppData\Local\Temp
+TEMP=C:\Users\shubh\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.8115)
+OS uptime: 0 days 3:07 hours
+Hyper-V role detected
+
+CPU: total 16 (initial active 16) (8 cores per cpu, 2 threads per core) family 6 model 183 stepping 1 microcode 0x133, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, serialize, rdtscp, rdpid, fsrm, gfni, f16c, cet_ibt, cet_ss
+Processor Information for processor 0
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 1
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 2
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 3
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 4
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 5
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 6
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 7
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 8
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 9
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 10
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 11
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+Processor Information for processor 12
+  Max Mhz: 2400, Current Mhz: 1466, Mhz Limit: 2400
+Processor Information for processor 13
+  Max Mhz: 2400, Current Mhz: 1466, Mhz Limit: 2400
+Processor Information for processor 14
+  Max Mhz: 2400, Current Mhz: 1466, Mhz Limit: 2400
+Processor Information for processor 15
+  Max Mhz: 2400, Current Mhz: 1466, Mhz Limit: 2400
+
+Memory: 4k page, system-wide physical 7876M (783M free)
+TotalPageFile size 24779M (AvailPageFile size 2617M)
+current process WorkingSet (physical memory assigned to process): 18M, peak: 117M
+current process commit charge ("private bytes"): 249M, peak: 255M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.0.1+8-LTS-27) for windows-amd64 JRE (25.0.1+8-LTS-27), built on 2025-09-25T16:41:16Z with unknown MS VC++:1943
+
+END.
